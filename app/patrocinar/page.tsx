@@ -77,6 +77,13 @@ export default function SponsorPage() {
                   {t("Hablemos de patrocinio")}
                 </a>
                 <a
+                  href="/documents/dossier-patrocinio-hackle-2027.pdf"
+                  download="dossier-patrocinio-hackle-2027.pdf"
+                  className="inline-flex items-center border border-foreground/20 px-6 py-3 font-mono text-xs uppercase tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
+                >
+                  {t("Descargar dossier")}
+                </a>
+                <a
                   href="/#sponsors"
                   className="font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
                 >
