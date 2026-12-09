@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
+import { cn } from "@/lib/utils"
 
 export type Language = "es" | "en" | "ast"
 
@@ -21,6 +22,7 @@ const english: Record<string, string> = {
   "Conecta con talento.": "Connect with talent.",
   "Tu organización puede ayudar a crear un espacio donde empresas, estudiantes y profesionales exploran retos, comparten experiencia y convierten ideas en prototipos.": "Your organization can help create a space where businesses, students and professionals explore challenges, share experience and turn ideas into prototypes.",
   "Hablemos de patrocinio": "Let's talk about sponsorship",
+  "Descargar dossier": "Download the dossier in Spanish",
   "Ver patrocinadores actuales": "Meet our sponsors",
   "Por qué patrocinar": "Why sponsor HackLE",
   "Una colaboración con impacto cercano": "A partnership with local impact",
@@ -147,6 +149,7 @@ const english: Record<string, string> = {
   "PREGUNTAS FRECUENTES": "FREQUENTLY ASKED QUESTIONS",
   "El evento": "The event",
   "Participar": "Taking part",
+  "Equipos y colaboración": "Teams and getting involved",
   "Plazas e inscripción": "Places and registration",
   "¿Cuándo se celebra?": "When will it take place?",
   "HackLE tendrá lugar en 2027. La fecha concreta está por confirmar.": "HackLE will take place in 2027. The exact date is to be confirmed.",
@@ -154,6 +157,14 @@ const english: Record<string, string> = {
   "La sede todavía está por confirmar. Publicaremos la ubicación cuando esté definida.": "The venue is still to be confirmed. We’ll share the location once it’s set.",
   "¿Quién puede participar?": "Who can take part?",
   "Los criterios de participación aún están por confirmar. Los publicaremos junto con la información de inscripción.": "Participation requirements are still being confirmed. We’ll publish them with the registration details.",
+  "¿Se conceden créditos ECTS por participar?": "Will participants receive ECTS credits?",
+  "El reconocimiento de créditos ECTS está pendiente de confirmación. Publicaremos los detalles cuando estén definidos.": "ECTS credit recognition is still to be confirmed. We’ll share details once they’re available.",
+  "¿Puedo participar como mentor o mentora?": "Can I take part as a mentor?",
+  "Sí. Puedes aportar tu experiencia y acompañar a los equipos durante el desarrollo de sus ideas. Compartiremos próximamente los detalles y cómo inscribirte.": "Yes. You can share your experience and support teams as they develop their ideas. We’ll share details and how to sign up soon.",
+  "¿Cómo funcionan los equipos?": "How do the teams work?",
+  "Los equipos se organizarán en torno a un reto común, combinando distintas perspectivas. La dinámica de formación y la posibilidad de acudir con un equipo ya formado están por confirmar; compartiremos los detalles antes del evento.": "Teams will come together around a shared challenge, bringing different perspectives. The team formation process and whether you can arrive with a team already formed are still to be confirmed; we’ll share details before the event.",
+  "¿Cómo puedo participar como voluntario o voluntaria?": "How can I volunteer?",
+  "Estamos definiendo cómo será la colaboración y qué tareas habrá. Publicaremos próximamente los detalles y cómo apuntarse.": "We’re defining what volunteering will involve and what tasks will be available. We’ll share details and how to sign up soon.",
   "¿Qué necesito llevar?": "What should I bring?",
   "Curiosidad y ganas de compartir. Llevar una idea es opcional: partiremos de un reto común. Los materiales necesarios se anunciarán cuando estén definidos.": "Curiosity and a willingness to share. Bringing an idea is optional: we’ll start from a shared challenge. We’ll announce any materials to bring once they’re confirmed.",
   "¿Cuántas plazas hay?": "How many places are available?",
@@ -217,6 +228,7 @@ const lliones: Record<string, string> = {
   "Conecta con talento.": "Conecta col talentu.",
   "Tu organización puede ayudar a crear un espacio donde empresas, estudiantes y profesionales exploran retos, comparten experiencia y convierten ideas en prototipos.": "La to organización puede ayudar a crear un espaciu onde empreses, estudiantes y profesionales esploren retos, compartan esperiencia y conviertan idees en prototipos.",
   "Hablemos de patrocinio": "Falemos de patrociniu",
+  "Descargar dossier": "Descargar el dossier n'español",
   "Ver patrocinadores actuales": "Conoz a los patrocinadores actuales",
   "Por qué patrocinar": "Por qué patrocinar",
   "Una colaboración con impacto cercano": "Una collaboración con impactu cercanu",
@@ -343,6 +355,7 @@ const lliones: Record<string, string> = {
   "PREGUNTAS FRECUENTES": "ENTRUGAS FRECUENTES",
   "El evento": "L'eventu",
   "Participar": "Participar",
+  "Equipos y colaboración": "Equipos y collaboración",
   "Plazas e inscripción": "Plazas ya inscripción",
   "¿Cuándo se celebra?": "¿Cuándo se celebra?",
   "HackLE tendrá lugar en 2027. La fecha concreta está por confirmar.": "HackLE va celebrase en 2027. La fecha concreta ta por confirmar.",
@@ -350,6 +363,14 @@ const lliones: Record<string, string> = {
   "La sede todavía está por confirmar. Publicaremos la ubicación cuando esté definida.": "El llugar entá ta por confirmar. Publicaremos la ubicación cuando tea definida.",
   "¿Quién puede participar?": "¿Quién puede participar?",
   "Los criterios de participación aún están por confirmar. Los publicaremos junto con la información de inscripción.": "Los criterios de participación entá tán por confirmar. Publicarémoslos xunto cola información d'inscripción.",
+  "¿Se conceden créditos ECTS por participar?": "¿Reconoceránse créditos ECTS por participar?",
+  "El reconocimiento de créditos ECTS está pendiente de confirmación. Publicaremos los detalles cuando estén definidos.": "El reconocimientu de créditos ECTS entá ta por confirmar. Publicaremos los detalles cuando tean definíos.",
+  "¿Puedo participar como mentor o mentora?": "¿Puedo participar como mentor o mentora?",
+  "Sí. Puedes aportar tu experiencia y acompañar a los equipos durante el desarrollo de sus ideas. Compartiremos próximamente los detalles y cómo inscribirte.": "Sí. Pues aportar la to esperiencia y acompañar a los equipos mientres desenvuelven les sos idees. Llueu compartiremos los detalles y cómo apuntase.",
+  "¿Cómo funcionan los equipos?": "¿Cómo funcionan los equipos?",
+  "Los equipos se organizarán en torno a un reto común, combinando distintas perspectivas. La dinámica de formación y la posibilidad de acudir con un equipo ya formado están por confirmar; compartiremos los detalles antes del evento.": "Los equipos van organizase al rodiu d'un retu común, combinando perspectives distintes. La dinámica pa formar equipos y la posibilidá d'acudir con ún yá formáu entá tán por confirmar; compartiremos los detalles enantes del eventu.",
+  "¿Cómo puedo participar como voluntario o voluntaria?": "¿Cómo puedo participar como voluntariu o voluntaria?",
+  "Estamos definiendo cómo será la colaboración y qué tareas habrá. Publicaremos próximamente los detalles y cómo apuntarse.": "Tamos definiendo cómo va ser la collaboración y qué xeres habrá. Publicaremos llueu los detalles y cómo apuntase.",
   "¿Qué necesito llevar?": "¿Qué necesito llevar?",
   "Curiosidad y ganas de compartir. Llevar una idea es opcional: partiremos de un reto común. Los materiales necesarios se anunciarán cuando estén definidos.": "Curiosidá y ganes de compartir. Llevar una idea ye opcional: partiremos d'un retu común. Los materiales necesarios anunciaránse cuando tean definíos.",
   "¿Cuántas plazas hay?": "¿Cuántas plazas hai?",
@@ -464,7 +485,7 @@ export function useLanguage() {
   return context
 }
 
-export function LanguageSelect() {
+export function LanguageSelect({ className }: { className?: string }) {
   const { language, setLanguage, t } = useLanguage()
 
   return (
@@ -474,7 +495,11 @@ export function LanguageSelect() {
         aria-label={t("Idioma")}
         value={language}
         onChange={(event) => setLanguage(event.currentTarget.value as Language)}
-        className="h-9 min-w-14 cursor-pointer border border-border/50 bg-background px-2 font-mono text-[10px] uppercase tracking-widest text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+        style={{ colorScheme: "dark" }}
+        className={cn(
+          "h-9 min-w-14 cursor-pointer border border-border/50 bg-background px-2 font-mono text-[10px] uppercase tracking-widest text-foreground transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
+          className,
+        )}
       >
         <option value="es">ES</option>
         <option value="en">EN</option>

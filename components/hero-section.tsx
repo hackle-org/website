@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import Image from "next/image"
 import { ScrambleTextOnHover } from "@/components/scramble-text"
 import { SplitFlapText, SplitFlapMuteToggle, SplitFlapAudioProvider } from "@/components/split-flap-text"
 import { AnimatedNoise } from "@/components/animated-noise"
@@ -36,18 +37,31 @@ export function HeroSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="hero" className="relative scroll-mt-24 min-h-screen flex items-center pl-6 md:pl-12 pr-6 md:pr-12">
-      <AnimatedNoise opacity={0.03} />
+    <section ref={sectionRef} id="hero" className="relative isolate scroll-mt-24 min-h-screen flex items-center pl-6 md:pl-12 pr-6 md:pr-12">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <Image
+          src="/catedral-leon.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/100 via-black/80 to-black/50" />
+      </div>
+
+      <AnimatedNoise opacity={0.03} className="z-[1]" />
 
       {/* Left vertical labels */}
-      <div className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2">
+      <div className="absolute left-4 md:left-6 top-1/2 z-10 -translate-y-1/2">
         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground -rotate-90 origin-left block whitespace-nowrap">
           HACKLE
         </span>
       </div>
 
       {/* Main content */}
-      <div ref={contentRef} className="min-w-0 w-full flex-1">
+      <div ref={contentRef} className="relative z-10 min-w-0 w-full flex-1">
         <SplitFlapAudioProvider>
           <div className="relative w-full min-w-0">
             <SplitFlapText text="HackLE 2027" speed={80} />
@@ -62,7 +76,7 @@ export function HeroSection() {
           </div>
         </SplitFlapAudioProvider>
 
-        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
+        <p className="mt-4 font-mono text-[15px] uppercase tracking-[0.3em] text-accent">
           {t("1ª Edición")}
         </p>
 

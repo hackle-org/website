@@ -161,6 +161,7 @@ function SplitFlapTextInner({ text, className = "", speed = 50 }: SplitFlapTextP
             key={index}
             char={char.toUpperCase()}
             index={index}
+            totalChars={chars.length}
             animationKey={animationKey}
             skipEntrance={hasInitialized}
             speed={speed}
@@ -179,13 +180,14 @@ export function SplitFlapText(props: SplitFlapTextProps) {
 interface SplitFlapCharProps {
   char: string
   index: number
+  totalChars: number
   animationKey: number
   skipEntrance: boolean
   speed: number
   playClick?: () => void
 }
 
-function SplitFlapChar({ char, index, animationKey, skipEntrance, speed, playClick }: SplitFlapCharProps) {
+function SplitFlapChar({ char, index, totalChars, animationKey, skipEntrance, speed, playClick }: SplitFlapCharProps) {
   const displayChar = CHARSET.includes(char) ? char : " "
   const isSpace = char === " "
   const [currentChar, setCurrentChar] = useState(skipEntrance ? displayChar : " ")
@@ -195,7 +197,10 @@ function SplitFlapChar({ char, index, animationKey, skipEntrance, speed, playCli
 
   const tileDelay = 0.15 * index
 
-  const bgColor = isSettled ? "hsl(0, 0%, 0%)" : "rgba(249, 115, 22, 0.2)"
+  const tilePosition = index / Math.max(totalChars - 1, 1)
+  const bgColor = isSettled
+    ? `rgba(0, 0, 0, ${0.5 - tilePosition * 0.35})`
+    : `rgba(249, 115, 22, ${0.2 - tilePosition * 0.12})`
   const textColor = isSettled ? "#ffffff" : "#f97316"
 
   useEffect(() => {

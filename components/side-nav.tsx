@@ -8,7 +8,6 @@ const navItems: { href: string; label: string; sectionId?: string }[] = [
   { href: "#signals", label: "Hackathon", sectionId: "signals" },
   { href: "#work", label: "El proceso", sectionId: "work" },
   { href: "#principles", label: "Principios", sectionId: "principles" },
-  { href: "/manifiesto", label: "Manifiesto" },
   { href: "#collaborators", label: "Colaboradores", sectionId: "collaborators" },
   { href: "#faq", label: "Dudas", sectionId: "faq" },
 ]
@@ -17,6 +16,15 @@ export function SideNav() {
   const { t } = useLanguage()
   const [activeSection, setActiveSection] = useState("hero")
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isAtTop, setIsAtTop] = useState(true)
+
+  useEffect(() => {
+    const updateScrollState = () => setIsAtTop(window.scrollY <= 8)
+
+    updateScrollState()
+    window.addEventListener("scroll", updateScrollState, { passive: true })
+    return () => window.removeEventListener("scroll", updateScrollState)
+  }, [])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -46,8 +54,13 @@ export function SideNav() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/30 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-5 sm:gap-6 md:px-8">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300",
+        isAtTop ? "border-transparent bg-transparent backdrop-blur-none" : "border-border/30 bg-background/90 backdrop-blur-md",
+      )}
+    >
+      <div className="mx-auto flex h-16 w-full items-center justify-between gap-3 pl-6 pr-4 sm:gap-6 md:pl-12 md:pr-7">
         <a
           href="#hero"
           aria-label={t("HackLE 2027, volver al inicio")}
@@ -78,7 +91,7 @@ export function SideNav() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-3">
-          <LanguageSelect />
+          <LanguageSelect className={isAtTop ? "border-transparent bg-black/60 backdrop-blur-sm" : undefined} />
           <a
             href="/inscripcion"
             className="hidden border border-foreground/20 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 xl:inline-flex"
