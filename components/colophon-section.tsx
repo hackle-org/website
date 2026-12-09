@@ -41,17 +41,17 @@ export function SiteFooter({ standalone = false, topHref: customTopHref }: { sta
     <footer
       ref={footerContainerRef}
       id="colophon"
-      className="relative scroll-mt-24 border-t border-border/30 pt-12 pb-4 pl-6 pr-6 md:pl-12 md:pr-12"
+      className="relative scroll-mt-24 border-t border-border/30 pt-4 pb-4 pl-6 pr-6 md:pl-12 md:pr-12"
     >
-      <div ref={footerRef} className="pt-2">
-        <div className="flex flex-col justify-between gap-8 border-b border-border/20 py-10 md:flex-row md:items-center">
+      <div ref={footerRef}>
+        <div className="flex flex-col justify-between gap-8 border-b border-border/20 pt-4 pb-10 md:flex-row md:items-center">
           <a
             href={homeHref}
             aria-label={t("Volver al inicio de HackLE 2027")}
-            className="inline-flex w-fit items-start gap-2 text-foreground transition-colors hover:text-accent"
+            className="inline-flex w-fit items-start gap-1 text-foreground transition-colors hover:text-accent"
           >
             <span className="font-[var(--font-bebas)] text-4xl leading-none tracking-[0.08em] md:text-5xl">HACKLE</span>
-            <span className="flex self-stretch flex-col justify-between font-[var(--font-bebas)] text-[14px] leading-[0.7] text-accent">
+            <span className="flex self-stretch flex-col justify-between font-[var(--font-bebas)] text-[18px] leading-[0.85] text-foreground md:text-[22px]">
               <span>20</span>
               <span>27</span>
             </span>

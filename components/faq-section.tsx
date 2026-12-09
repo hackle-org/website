@@ -24,8 +24,29 @@ const faqGroups = [
         answer: "Los criterios de participación aún están por confirmar. Los publicaremos junto con la información de inscripción.",
       },
       {
+        question: "¿Se conceden créditos ECTS por participar?",
+        answer: "El reconocimiento de créditos ECTS está pendiente de confirmación. Publicaremos los detalles cuando estén definidos.",
+      },
+      {
         question: "¿Qué necesito llevar?",
         answer: "Curiosidad y ganas de compartir. Llevar una idea es opcional: partiremos de un reto común. Los materiales necesarios se anunciarán cuando estén definidos.",
+      },
+    ],
+  },
+  {
+    title: "Equipos y colaboración",
+    questions: [
+      {
+        question: "¿Puedo participar como mentor o mentora?",
+        answer: "Sí. Puedes aportar tu experiencia y acompañar a los equipos durante el desarrollo de sus ideas. Compartiremos próximamente los detalles y cómo inscribirte.",
+      },
+      {
+        question: "¿Cómo funcionan los equipos?",
+        answer: "Los equipos se organizarán en torno a un reto común, combinando distintas perspectivas. La dinámica de formación y la posibilidad de acudir con un equipo ya formado están por confirmar; compartiremos los detalles antes del evento.",
+      },
+      {
+        question: "¿Cómo puedo participar como voluntario o voluntaria?",
+        answer: "Estamos definiendo cómo será la colaboración y qué tareas habrá. Publicaremos próximamente los detalles y cómo apuntarse.",
       },
     ],
   },
@@ -51,7 +72,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="relative scroll-mt-24 border-t border-border/30 py-24 pl-6 pr-6 md:pl-12 md:pr-12"
+      className="relative scroll-mt-24 border-t border-border/30 pt-24 pb-4 pl-6 pr-6 md:pl-12 md:pr-12"
     >
       <div className="mb-12">
         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
@@ -62,7 +83,7 @@ export function FaqSection() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 xl:grid-cols-3 xl:gap-6">
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 xl:gap-6">
         {faqGroups.map((group) => (
           <div key={group.title}>
             <div className="mb-4 flex items-center gap-4">

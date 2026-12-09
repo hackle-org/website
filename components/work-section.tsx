@@ -1,7 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
-import { cn } from "@/lib/utils"
+import { useRef, useEffect } from "react"
 import { useLanguage } from "@/components/language-provider"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -13,37 +12,31 @@ const experiments = [
     title: "Explora el reto",
     medium: "Comprende el contexto",
     description: "Investiga el desafío, escucha otras perspectivas y define qué oportunidad quieres abordar.",
-    span: "col-span-2 row-span-2",
   },
   {
     title: "Forma un equipo",
     medium: "Suma habilidades",
     description: "Combina miradas distintas y encuentra un objetivo común para el equipo.",
-    span: "col-span-1 row-span-1",
   },
   {
     title: "Genera ideas",
     medium: "Piensa en posibilidades",
     description: "Propón soluciones, contrástalas y elige una dirección para desarrollar.",
-    span: "col-span-1 row-span-2",
   },
   {
     title: "Crea un prototipo",
     medium: "Hazlo tangible",
     description: "Construye una primera versión que ayude a explicar tu propuesta.",
-    span: "col-span-1 row-span-1",
-  },
-  {
-    title: "Comparte y mejora",
-    medium: "Aprende del feedback",
-    description: "Escucha otras opiniones y usa lo aprendido para fortalecer tu idea.",
-    span: "col-span-2 row-span-1",
   },
   {
     title: "Presenta tu propuesta",
     medium: "Cuenta el recorrido",
     description: "Explica el reto, la solución y lo que aprendiste junto a tu equipo.",
-    span: "col-span-1 row-span-1",
+  },
+  {
+    title: "Comparte y mejora",
+    medium: "Aprende del feedback",
+    description: "Escucha otras opiniones y usa lo aprendido para fortalecer tu idea.",
   },
 ]
 
@@ -108,10 +101,10 @@ export function WorkSection() {
         </p>
       </div>
 
-      {/* Asymmetric grid */}
+      {/* Ordered steps */}
       <div
         ref={gridRef}
-        className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[180px] md:auto-rows-[200px]"
+        className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 xl:grid-cols-3"
       >
         {experiments.map((experiment, index) => (
           <WorkCard
@@ -123,7 +116,6 @@ export function WorkSection() {
               description: t(experiment.description),
             }}
             index={index}
-            persistHover={index === 0}
           />
         ))}
       </div>
@@ -134,100 +126,40 @@ export function WorkSection() {
 function WorkCard({
   experiment,
   index,
-  persistHover = false,
 }: {
   experiment: {
     title: string
     medium: string
     description: string
-    span: string
   }
   index: number
-  persistHover?: boolean
 }) {
-  const [isHovered, setIsHovered] = useState(false)
-  const cardRef = useRef<HTMLElement>(null)
-  const [isScrollActive, setIsScrollActive] = useState(false)
-
-  useEffect(() => {
-    if (!persistHover || !cardRef.current) return
-
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: cardRef.current,
-        start: "top 80%",
-        onEnter: () => setIsScrollActive(true),
-      })
-    }, cardRef)
-
-    return () => ctx.revert()
-  }, [persistHover])
-
-  const isActive = isHovered || isScrollActive
-
   return (
-    <article
-      ref={cardRef}
-      className={cn(
-        "group relative border border-border/40 p-5 flex flex-col justify-between transition-all duration-500 cursor-pointer overflow-hidden",
-        experiment.span,
-        isActive && "border-accent/60",
-      )}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
+    <article className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden border border-border/40 p-5 transition-colors duration-300 hover:border-accent/60">
       {/* Background layer */}
       <div
-        className={cn(
-          "absolute inset-0 bg-accent/5 transition-opacity duration-500",
-          isActive ? "opacity-100" : "opacity-0",
-        )}
+        className="pointer-events-none absolute inset-0 bg-accent/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
 
-      {/* Content */}
-      <div className="relative z-10">
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+      <div className="relative z-10 flex items-start justify-between gap-4">
+        <span className="font-mono text-[10px] tracking-widest text-accent">
+          {String(index + 1).padStart(2, "0")} / {String(experiments.length).padStart(2, "0")}
+        </span>
+        <span className="text-right font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
           {experiment.medium}
         </span>
-        <h3
-          className={cn(
-            "mt-3 font-[var(--font-bebas)] text-2xl md:text-4xl tracking-tight transition-colors duration-300",
-            isActive ? "text-accent" : "text-foreground",
-          )}
-        >
-          {experiment.title}
-        </h3>
       </div>
 
-      {/* Description - reveals on hover */}
-      <div className="relative z-10">
-        <p
-          className={cn(
-            "font-mono text-xs text-muted-foreground leading-relaxed transition-all duration-500 max-w-[280px]",
-            isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2",
-          )}
-        >
-          {experiment.description}
-        </p>
-      </div>
+      <h3 className="relative z-10 mt-8 font-[var(--font-bebas)] text-2xl tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent md:text-4xl">
+        {experiment.title}
+      </h3>
 
-      {/* Index marker */}
-      <span
-        className={cn(
-          "absolute bottom-4 right-4 font-mono text-[10px] transition-colors duration-300",
-          isActive ? "text-accent" : "text-muted-foreground/40",
-        )}
-      >
-        {String(index + 1).padStart(2, "0")}
-      </span>
+      <p className="relative z-10 mt-4 max-w-[320px] font-mono text-xs leading-relaxed text-muted-foreground">
+        {experiment.description}
+      </p>
 
       {/* Corner line */}
-      <div
-        className={cn(
-          "absolute top-0 right-0 w-12 h-12 transition-all duration-500",
-          isActive ? "opacity-100" : "opacity-0",
-        )}
-      >
+      <div className="absolute top-0 right-0 h-12 w-12 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
         <div className="absolute top-0 right-0 w-full h-[1px] bg-accent" />
         <div className="absolute top-0 right-0 w-[1px] h-full bg-accent" />
       </div>
