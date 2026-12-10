@@ -1,3 +1,4 @@
+import { publicAsset } from '@/lib/public-asset'
 import { useId, type CSSProperties } from 'react'
 import { GLASS, polar, sector, type GlassColor } from '@/lib/geometry'
 import glass from './partner-glass.module.css'
@@ -152,7 +153,7 @@ export function PartnerRosette({ collaborators, sponsors }: { collaborators: Par
 
       <a href="#equipo" aria-label="Ver equipo organizador de HackLE" className={glass.paneLink} style={{ '--glass-color': GLASS.lima } as CSSProperties}>
         <circle r={CENTER_RADIUS} className={glass.center} />
-        <image href="/images/hackle-logo.png" x="-69" y="-69" width="138" height="138" clipPath={`url(#${logoClipId})`} aria-hidden="true" pointerEvents="none" />
+        <image href={publicAsset('/images/hackle-logo.png')} x="-69" y="-69" width="138" height="138" clipPath={`url(#${logoClipId})`} aria-hidden="true" pointerEvents="none" />
       </a>
       <PartnerRing partners={collaborators} ring={COLLABORATOR_RING} label="Colaboradores, anillo interior" whiteLetteringFilter={whiteLetteringFilter} />
       {sponsors.length > 0 ? (

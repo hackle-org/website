@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Manrope } from 'next/font/google'
+import { publicAsset } from '@/lib/public-asset'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({
@@ -29,11 +30,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: publicAsset('/icon-light-32x32.png'), media: '(prefers-color-scheme: light)' },
+      { url: publicAsset('/icon-dark-32x32.png'), media: '(prefers-color-scheme: dark)' },
+      { url: publicAsset('/icon.svg'), type: 'image/svg+xml' },
     ],
-    apple: '/apple-icon.png',
+    apple: publicAsset('/apple-icon.png'),
   },
 }
 
@@ -51,7 +52,7 @@ export default function RootLayout({
     <html lang="es" className={`${bricolage.variable} ${manrope.variable} bg-background`}>
       <body className="antialiased">
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_BASE_PATH === undefined && <Analytics />}
       </body>
     </html>
   )

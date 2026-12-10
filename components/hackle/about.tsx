@@ -1,3 +1,4 @@
+import { publicAsset } from '@/lib/public-asset'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -51,7 +52,7 @@ export function About() {
           <div className="mask-arch relative aspect-[4/5] overflow-hidden rounded-t-full bg-magenta">
             <div data-parallax="-0.05" className="absolute -inset-8">
               <Image
-                src="/images/vidriera-natural/colaboracion.png"
+                src={publicAsset('/images/vidriera-natural/colaboracion.png')}
                 alt="Equipo diverso colaborando alrededor de una mesa con portátiles y bocetos"
                 fill
                 sizes="(min-width: 1024px) 36vw, 100vw"

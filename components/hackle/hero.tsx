@@ -1,3 +1,4 @@
+import { publicAsset } from '@/lib/public-asset'
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import { ArrowDownRight } from 'lucide-react'
@@ -84,7 +85,7 @@ export function Hero() {
         {/* Cathedral */}
         <Illustration
           className="col-span-2 aspect-[4/3] bg-cian lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1 lg:aspect-auto"
-          src="/images/vidriera-natural/catedral.png"
+          src={publicAsset('/images/vidriera-natural/catedral.png')}
           alt="Fachada de la Catedral de León con su rosetón"
         />
 
@@ -109,7 +110,7 @@ export function Hero() {
           <div className="relative flex h-full w-full items-center justify-center p-3 md:p-6">
             <div className="spin-slow relative aspect-square h-full max-h-full max-w-full">
               <Image
-                src="/images/hackle-logo.png"
+                src={publicAsset('/images/hackle-logo.png')}
                 alt="Logotipo de HackLE: un rosetón de vidriera de colores"
                 fill
                 priority
@@ -123,14 +124,14 @@ export function Hero() {
         {/* Casa Botines */}
         <Illustration
           className="col-span-1 aspect-[3/4] bg-violeta lg:col-span-2 lg:col-start-8 lg:row-span-2 lg:row-start-5 lg:aspect-auto"
-          src="/images/vidriera-natural/botines.png"
+          src={publicAsset('/images/vidriera-natural/botines.png')}
           alt="Casa Botines de Gaudí en León"
         />
 
         {/* Mountains */}
         <Illustration
           className="col-span-1 aspect-[3/4] bg-cian lg:col-span-3 lg:col-start-10 lg:row-span-2 lg:row-start-5 lg:aspect-auto"
-          src="/images/vidriera-natural/montanas.png"
+          src={publicAsset('/images/vidriera-natural/montanas.png')}
           alt="Montañas de la provincia de León"
         />
 

@@ -1,3 +1,4 @@
+import { publicAsset } from '@/lib/public-asset'
 import type { CSSProperties } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { GLASS } from '@/lib/geometry'
@@ -48,33 +49,33 @@ const COLLABORATORS: Partner[] = [
   {
     name: 'EIIIA · Universidad de León',
     href: 'https://ingenierias.unileon.es/',
-    logo: '/logos/colaboradores/eiiia-ule-ingenierias-blanco.png',
+    logo: publicAsset('/logos/colaboradores/eiiia-ule-ingenierias-blanco.png'),
     color: 'cian',
   },
   {
     name: 'Universidad de León',
     href: 'https://www.unileon.es/',
-    logo: '/logos/colaboradores/universidad-de-leon-blanco.png',
+    logo: publicAsset('/logos/colaboradores/universidad-de-leon-blanco.png'),
     color: 'violeta',
   },
   {
     name: 'ADS · Asociación de Desarrollo Software',
     href: 'https://www.linkedin.com/company/ads-ule/home/',
-    logo: '/logos/colaboradores/ads.png',
+    logo: publicAsset('/logos/colaboradores/ads.png'),
     color: 'magenta',
     plate: 'circle',
   },
   {
     name: 'Código Activo',
     href: 'https://www.codigoactivo.es/',
-    logo: '/logos/colaboradores/cropped-CODIGO-ACTIVO2-COLOR.png',
+    logo: publicAsset('/logos/colaboradores/cropped-CODIGO-ACTIVO2-COLOR.png'),
     color: 'amarillo',
     plate: 'rectangle',
   },
   {
     name: 'INCIBE',
     href: 'https://www.incibe.es/',
-    logo: '/logos/colaboradores/incibe.png',
+    logo: publicAsset('/logos/colaboradores/incibe.png'),
     color: 'lima',
     whiteLettering: true,
   },

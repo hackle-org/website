@@ -1,3 +1,4 @@
+import { publicAsset } from '@/lib/public-asset'
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import { ArrowUpRight } from 'lucide-react'
@@ -19,7 +20,7 @@ export function NextEdition() {
           <div className="mask-circle relative aspect-[5/4] overflow-hidden bg-amarillo">
             <div data-parallax="-0.04" className="absolute -inset-8">
               <Image
-                src="/images/vidriera-natural/san-isidoro.png"
+                src={publicAsset('/images/vidriera-natural/san-isidoro.png')}
                 alt="Basílica de San Isidoro de León"
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"

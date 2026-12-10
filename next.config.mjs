@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.NEXT_PUBLIC_BASE_PATH !== undefined && {
+    output: 'export',
+    basePath: process.env.NEXT_PUBLIC_BASE_PATH,
+    trailingSlash: true,
+  }),
   typescript: {
     ignoreBuildErrors: true,
   },

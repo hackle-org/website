@@ -1,3 +1,4 @@
+import { publicAsset } from '@/lib/public-asset'
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import { ArrowUpRight } from 'lucide-react'
@@ -44,7 +45,7 @@ export function Community() {
             <div className="mask-circle relative aspect-square overflow-hidden rounded-full">
               <div data-parallax="-0.05" className="absolute -inset-8">
                 <Image
-                  src="/images/vidriera-natural/colaboracion.png"
+                  src={publicAsset('/images/vidriera-natural/colaboracion.png')}
                   alt="Personas de la comunidad trabajando juntas"
                   fill
                   sizes="(min-width: 1024px) 36vw, 100vw"

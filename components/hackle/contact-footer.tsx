@@ -1,4 +1,6 @@
+import { publicAsset } from '@/lib/public-asset'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Divider } from './divider'
 import { LogoMark } from './logo-mark'
 import { Reveal } from './reveal'
@@ -38,7 +40,7 @@ export function Contact() {
             <div className="mask-arch relative aspect-[4/5] overflow-hidden rounded-t-full bg-cian">
               <div data-parallax="-0.05" className="absolute -inset-8">
                 <Image
-                  src="/images/vidriera-natural/montanas.png"
+                  src={publicAsset('/images/vidriera-natural/montanas.png')}
                   alt="Montañas leonesas al amanecer"
                   fill
                   sizes="(min-width: 1024px) 36vw, 100vw"
@@ -80,9 +82,9 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-x-10 gap-y-3 text-sm font-medium text-luz/75">
               {FOOTER_LINKS.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="transition-colors hover:text-amarillo">
+                  <Link href={l.href} className="transition-colors hover:text-amarillo">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
