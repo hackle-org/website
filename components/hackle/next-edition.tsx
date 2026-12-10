@@ -1,7 +1,6 @@
-import { publicAsset } from '@/lib/public-asset'
-import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { EditionCarousel } from './edition-carousel'
 import { Reveal } from './reveal'
 
 const DETAILS = [
@@ -17,17 +16,7 @@ export function NextEdition() {
     <section id="edicion" aria-labelledby="edition-title" className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-36">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <Reveal className="relative lg:col-span-6">
-          <div className="mask-circle relative aspect-[5/4] overflow-hidden bg-amarillo">
-            <div data-parallax="-0.04" className="absolute -inset-8">
-              <Image
-                src={publicAsset('/images/vidriera-natural/san-isidoro.png')}
-                alt="Basílica de San Isidoro de León"
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+          <EditionCarousel />
         </Reveal>
 
         <Reveal className="flex flex-col justify-center gap-8 lg:col-span-5 lg:col-start-8">
