@@ -1,45 +1,45 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { IBM_Plex_Sans, IBM_Plex_Mono, Bebas_Neue } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import { SmoothScroll } from "@/components/smooth-scroll"
-import { LanguageProvider } from "@/components/language-provider"
-import "./globals.css"
+import { Analytics } from '@vercel/analytics/next'
+import type { Metadata, Viewport } from 'next'
+import { Bricolage_Grotesque, Manrope } from 'next/font/google'
+import './globals.css'
 
-const ibmPlexSans = IBM_Plex_Sans({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-ibm-plex-sans",
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage',
+  display: 'swap',
 })
-const ibmPlexMono = IBM_Plex_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  variable: "--font-ibm-plex-mono",
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  display: 'swap',
 })
-const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas" })
 
 export const metadata: Metadata = {
-  title: "HackLE 2027 — Hackathon colaborativo",
+  title: 'HackLE — Ideas en marcha · Hackathon y comunidad tecnológica de León',
   description:
-    "Un hackathon para explorar retos, formar equipos y convertir ideas en prototipos. Pronto compartiremos la fecha, la sede y cómo participar.",
-  generator: "v0.app",
+    'HackLE es el hackathon y la comunidad tecnológica de León, España. Conectamos talento, tecnología, innovación y empresas. Hackathon · Comunidad · Futuro.',
+  generator: 'v0.app',
+  keywords: ['HackLE', 'hackathon', 'León', 'comunidad tecnológica', 'innovación', 'España'],
+  openGraph: {
+    title: 'HackLE — Ideas en marcha',
+    description: 'Hackathon · Comunidad · Futuro. El hackathon de León.',
+    locale: 'es_ES',
+    type: 'website',
+  },
   icons: {
     icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
+      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
-    apple: "/apple-icon.png",
+    apple: '/apple-icon.png',
   },
+}
+
+export const viewport: Viewport = {
+  colorScheme: 'dark',
+  themeColor: '#04031f',
 }
 
 export default function RootLayout({
@@ -48,15 +48,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className="dark bg-background">
-      <body
-        className={`${ibmPlexSans.variable} ${bebasNeue.variable} ${ibmPlexMono.variable} font-sans antialiased overflow-x-hidden`}
-      >
-        <div className="noise-overlay" aria-hidden="true" />
-        <LanguageProvider>
-          <SmoothScroll>{children}</SmoothScroll>
-        </LanguageProvider>
-        <Analytics />
+    <html lang="es" className={`${bricolage.variable} ${manrope.variable} bg-background`}>
+      <body className="antialiased">
+        {children}
+        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

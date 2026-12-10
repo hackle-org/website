@@ -1,0 +1,75 @@
+.rosette {
+  display: block;
+  width: 100%;
+  max-width: 46rem;
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 0 2.5rem color-mix(in srgb, var(--violeta) 13%, transparent));
+}
+
+.outerFrame,
+.frame {
+  fill: none;
+  stroke: color-mix(in srgb, var(--luz) 18%, var(--plomo));
+  stroke-width: 1;
+}
+
+.outerFrame {
+  stroke: color-mix(in srgb, var(--luz) 34%, var(--plomo));
+}
+
+.pane,
+.reservedPane,
+.center {
+  fill: color-mix(in srgb, var(--glass-color) 20%, var(--plomo));
+  stroke: color-mix(in srgb, var(--glass-color) 39%, var(--plomo));
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.center {
+  fill: color-mix(in srgb, var(--violeta) 10%, var(--plomo));
+  stroke: color-mix(in srgb, var(--luz) 42%, var(--plomo));
+}
+
+.reservedPane {
+  fill: color-mix(in srgb, var(--glass-color) 9%, var(--plomo));
+  stroke: color-mix(in srgb, var(--glass-color) 21%, var(--plomo));
+}
+
+.facet {
+  fill: color-mix(in srgb, var(--glass-color) 15%, var(--plomo));
+  stroke: color-mix(in srgb, var(--glass-color) 28%, var(--plomo));
+  stroke-width: 0.85;
+}
+
+.logoPlate {
+  fill: var(--luz);
+}
+
+.paneLink {
+  cursor: pointer;
+}
+
+.paneLink .pane,
+.paneLink .center {
+  transition: fill 200ms ease, stroke 200ms ease;
+}
+
+.paneLink:hover :is(.pane, .center),
+.paneLink:focus-visible :is(.pane, .center) {
+  fill: color-mix(in srgb, var(--glass-color) 34%, var(--plomo));
+  stroke: var(--luz);
+  stroke-width: 2;
+}
+
+.paneLink:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paneLink .pane,
+  .paneLink .center {
+    transition: none;
+  }
+}

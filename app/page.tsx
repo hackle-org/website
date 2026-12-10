@@ -1,30 +1,39 @@
-import { HeroSection } from "@/components/hero-section"
-import { SignalsSection } from "@/components/signals-section"
-import { WorkSection } from "@/components/work-section"
-import { PrinciplesSection } from "@/components/principles-section"
-import { CollaboratorsSection } from "@/components/collaborators-section"
-import { FaqSection } from "@/components/faq-section"
-
-import { SiteFooter } from "@/components/colophon-section"
-import { SideNav } from "@/components/side-nav"
+import { About, Mission } from '@/components/hackle/about'
+import { Challenges } from '@/components/hackle/challenges'
+import { Community, Team } from '@/components/hackle/community'
+import { Contact, Footer } from '@/components/hackle/contact-footer'
+import { Faq } from '@/components/hackle/faq'
+import { Hero } from '@/components/hackle/hero'
+import { HowItWorks } from '@/components/hackle/how-it-works'
+import { Nav } from '@/components/hackle/nav'
+import { NextEdition } from '@/components/hackle/next-edition'
+import { Participants } from '@/components/hackle/participants'
+import { Prizes, Sponsors } from '@/components/hackle/prizes-sponsors'
+import { Program } from '@/components/hackle/program'
+import { ScrollFx } from '@/components/hackle/scroll-fx'
 
 export default function Page() {
   return (
-    <div className="relative min-h-screen">
-      <SideNav />
-      <div className="grid-bg fixed inset-0 opacity-30" aria-hidden="true" />
-
-      <div className="relative z-10">
-        <main>
-          <HeroSection />
-          <SignalsSection />
-          <WorkSection />
-          <PrinciplesSection />
-          <CollaboratorsSection />
-          <FaqSection />
-        </main>
-        <SiteFooter />
-      </div>
-    </div>
+    <>
+      <ScrollFx />
+      <Nav />
+      <main>
+        <Hero />
+        <About />
+        <Mission />
+        <NextEdition />
+        <HowItWorks />
+        <Challenges />
+        <Participants />
+        <Program />
+        <Prizes />
+        <Sponsors />
+        <Community />
+        <Team />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   )
 }
