@@ -43,10 +43,6 @@
   stroke-width: 0.85;
 }
 
-.logoPlate {
-  fill: var(--luz);
-}
-
 .paneLink {
   cursor: pointer;
 }

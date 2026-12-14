@@ -14,7 +14,7 @@ export function About() {
         <Reveal className="flex flex-col gap-10 lg:col-span-7">
           <p className="reveal-up flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-magenta">
             <span aria-hidden="true" className="inline-block size-2.5 rotate-45 bg-current" />
-            Presentación
+            ¿Quiénes somos?
           </p>
           <h2
             id="about-title"
@@ -34,7 +34,7 @@ export function About() {
             </p>
             <p className="text-pretty">
               Durante el hackathon, equipos multidisciplinares trabajan sobre retos reales junto a mentores,
-              empresas e instituciones. Después, la comunidad mantiene vivas las ideas que merecen seguir adelante.
+              empresas e instituciones.
             </p>
           </div>
           <div className="reveal-up" style={{ ['--d' as string]: 3 } as CSSProperties}>
@@ -74,17 +74,17 @@ export function About() {
 const PILLARS = [
   {
     title: 'Misión',
-    shape: 'circle',
+    shape: 'arch',
     text: 'Impulsar el talento tecnológico de León creando espacios donde aprender, colaborar y transformar ideas en soluciones con impacto.',
   },
   {
     title: 'Visión',
-    shape: 'arch',
+    shape: 'half',
     text: 'Que León sea un punto de encuentro reconocido para la innovación, donde el talento local crezca sin tener que marcharse.',
   },
   {
     title: 'Objetivos',
-    shape: 'half',
+    shape: 'circle',
     list: [
       'Conectar talento, empresas e instituciones.',
       'Fomentar proyectos con impacto en el territorio.',

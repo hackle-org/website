@@ -4,9 +4,8 @@ import { EditionCarousel } from './edition-carousel'
 import { Reveal } from './reveal'
 
 const DETAILS = [
-  { label: 'Fecha', value: 'Por anunciar' },
-  { label: 'Sede', value: 'León · por confirmar' },
-  { label: 'Duración', value: 'Por confirmar' },
+  { label: 'Fecha', value: '2027' },
+  { label: 'Sede', value: 'Escuela de Ingeniería Industrial, Informática y Aeroespacial · Campus de Vegazana' },
   { label: 'Plazas', value: 'Por confirmar' },
   { label: 'Inscripción', value: 'Próximamente' },
 ]

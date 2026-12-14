@@ -51,32 +51,28 @@ const COLLABORATORS: Partner[] = [
     href: 'https://ingenierias.unileon.es/',
     logo: publicAsset('/logos/colaboradores/eiiia-ule-ingenierias-blanco.png'),
     color: 'cian',
+    contributionTier: 'inner',
   },
   {
     name: 'Universidad de León',
     href: 'https://www.unileon.es/',
     logo: publicAsset('/logos/colaboradores/universidad-de-leon-blanco.png'),
     color: 'violeta',
-  },
-  {
-    name: 'ADS · Asociación de Desarrollo Software',
-    href: 'https://www.linkedin.com/company/ads-ule/home/',
-    logo: publicAsset('/logos/colaboradores/ads.png'),
-    color: 'magenta',
-    plate: 'circle',
+    contributionTier: 'inner',
   },
   {
     name: 'Código Activo',
     href: 'https://www.codigoactivo.es/',
     logo: publicAsset('/logos/colaboradores/cropped-CODIGO-ACTIVO2-COLOR.png'),
     color: 'amarillo',
-    plate: 'rectangle',
+    contributionTier: 'outer',
   },
   {
     name: 'INCIBE',
     href: 'https://www.incibe.es/',
     logo: publicAsset('/logos/colaboradores/incibe.png'),
     color: 'lima',
+    contributionTier: 'inner',
     whiteLettering: true,
   },
 ]
@@ -127,7 +123,7 @@ export function Sponsors() {
       </div>
 
       <div className="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-16">
-        <PartnerRosette collaborators={COLLABORATORS} sponsors={SPONSORS} />
+        <PartnerRosette partners={[...COLLABORATORS, ...SPONSORS]} />
 
         <div className="mx-auto w-full max-w-xl divide-y divide-luz/15">
           <section id="organizadores" aria-labelledby="organizers-title" className="py-5">
@@ -135,10 +131,6 @@ export function Sponsors() {
             <a href="#equipo" className="mt-2 inline-flex items-center gap-2 text-sm text-luz/80 underline-offset-4 hover:text-luz hover:underline">
               Equipo HackLE <ArrowUpRight aria-hidden="true" className="size-3.5" />
             </a>
-          </section>
-          <section id="colaboradores" aria-labelledby="collaborators-title" className="py-5">
-            <h3 id="collaborators-title" className="font-display text-2xl font-bold tracking-tight">Colaboradores</h3>
-            <PartnerNames partners={COLLABORATORS} />
           </section>
           <section id="patrocinadores" aria-labelledby="sponsors-ring-title" className="py-5">
             <h3 id="sponsors-ring-title" className="font-display text-2xl font-bold tracking-tight">Patrocinadores</h3>
@@ -152,6 +144,10 @@ export function Sponsors() {
                 </a>
               </>
             )}
+          </section>
+          <section id="colaboradores" aria-labelledby="collaborators-title" className="py-5">
+            <h3 id="collaborators-title" className="font-display text-2xl font-bold tracking-tight">Colaboradores</h3>
+            <PartnerNames partners={COLLABORATORS} />
           </section>
         </div>
       </div>

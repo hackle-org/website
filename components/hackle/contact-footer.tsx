@@ -8,8 +8,7 @@ import { SectionHeading } from './section-heading'
 
 const CHANNELS = [
   { label: 'Correo electrónico', value: 'Por confirmar' },
-  { label: 'Instagram', value: 'Próximamente' },
-  { label: 'LinkedIn', value: 'Próximamente' },
+  { label: 'LinkedIn', value: 'Próximamente', href: 'https://www.linkedin.com/company/hackleon/home' },
   { label: 'Comunidad online', value: 'Próximamente' },
 ]
 
@@ -59,7 +58,6 @@ const FOOTER_LINKS = [
   { href: '/#hackathon', label: 'Hackathon' },
   { href: '/#retos', label: 'Retos' },
   { href: '/#programa', label: 'Programa' },
-  { href: '/#comunidad', label: 'Comunidad' },
   { href: '/#patrocinadores', label: 'Patrocinadores' },
   { href: '/#colaboradores', label: 'Colaboradores' },
   { href: '/#organizadores', label: 'Organizadores' },

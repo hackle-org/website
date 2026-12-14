@@ -1,6 +1,6 @@
 import { About, Mission } from '@/components/hackle/about'
 import { Challenges } from '@/components/hackle/challenges'
-import { Community, Team } from '@/components/hackle/community'
+import { Team } from '@/components/hackle/community'
 import { Contact, Footer } from '@/components/hackle/contact-footer'
 import { Faq } from '@/components/hackle/faq'
 import { Hero } from '@/components/hackle/hero'
@@ -28,7 +28,6 @@ export default function Page() {
         <Program />
         <Prizes />
         <Sponsors />
-        <Community />
         <Team />
         <Faq />
         <Contact />

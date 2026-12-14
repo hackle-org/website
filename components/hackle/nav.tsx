@@ -10,7 +10,6 @@ const LINKS = [
   { href: '#edicion', label: 'Edición' },
   { href: '#retos', label: 'Retos' },
   { href: '#programa', label: 'Programa' },
-  { href: '#comunidad', label: 'Comunidad' },
   { href: '#faq', label: 'FAQ' },
 ]
 
