@@ -104,7 +104,6 @@ export function Footer() {
               className={footerLinkClassName}
             >
               <Icon name="LinkedIn" className="size-5" />
-              LinkedIn
             </a>
             <a
               href="https://github.com/HackLE-org"
@@ -114,7 +113,6 @@ export function Footer() {
               className={footerLinkClassName}
             >
               <Icon name="GitHub" className="size-5" />
-              GitHub
             </a>
           </nav>
           <span>{'Hecho en León, España.'}</span>

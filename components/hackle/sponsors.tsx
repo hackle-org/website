@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { TEAM_HREF } from './community'
 import Image from 'next/image'
 import { publicAsset } from '@/lib/public-asset'
 import { Icon } from './icon'
@@ -64,13 +66,13 @@ export function Sponsors() {
           title="Construyamos León juntos."
           className="max-w-3xl"
         />
-        <a
-          href="#contacto"
+        <Link
+          href="/patrocinio"
           className="group inline-flex w-fit shrink-0 items-center gap-2 border border-luz px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-plomo hover:text-luz"
         >
           Quiero colaborar
           <Icon name="ArrowUpRight" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
+        </Link>
       </div>
 
       <div className="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-16">
@@ -79,9 +81,9 @@ export function Sponsors() {
         <div className="mx-auto w-full max-w-xl divide-y divide-luz/15">
           <section id="organizadores" aria-labelledby="organizers-title" className="py-5">
             <h3 id="organizers-title" className="font-display text-2xl font-bold tracking-tight">Organizadores</h3>
-            <a href="#equipo" className="mt-2 inline-flex items-center gap-2 text-sm text-luz/80 underline-offset-4 hover:text-luz hover:underline">
+            <Link href={TEAM_HREF} className="mt-2 inline-flex items-center gap-2 text-sm text-luz/80 underline-offset-4 hover:text-luz hover:underline">
               Equipo HackLE <Icon name="ArrowUpRight" className="size-3.5" />
-            </a>
+            </Link>
           </section>
           <section aria-labelledby="sponsors-ring-title" className="py-5">
             <h3 id="sponsors-ring-title" className="font-display text-2xl font-bold tracking-tight">Patrocinadores</h3>
@@ -90,9 +92,9 @@ export function Sponsors() {
             ) : (
               <>
                 <p className="mt-2 text-sm text-luz/65">Por anunciar.</p>
-                <a href="#contacto" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-lima underline-offset-4 hover:underline">
+                <Link href="/patrocinio" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-lima underline-offset-4 hover:underline">
                   Patrocina HackLE <Icon name="ArrowUpRight" className="size-3.5" />
-                </a>
+                </Link>
               </>
             )}
           </section>

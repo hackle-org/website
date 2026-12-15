@@ -8,7 +8,7 @@ const FAQS = [
   },
   {
     q: '¿Necesito saber programar?',
-    a: 'No. Los equipos necesitan también perfiles de diseño, negocio, comunicación o conocimiento del sector. Lo importante son las ganas de construir.',
+    a: 'No hace falta saber programar para participar, aunque tener nociones básicas ayuda a colaborar mejor con tu equipo. También se necesitan perfiles de diseño, negocio, comunicación o conocimiento del sector. Lo importante son las ganas de construir.',
   },
   {
     q: '¿Puedo inscribirme sin equipo?',
@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: '¿Qué hay que llevar?',
-    a: 'Te recomendamos llevar tu portátil y su cargador para trabajar en el proyecto. Avisaremos si hace falta algún material adicional.',
+    a: 'Es obligatorio llevar un portátil y su cargador para trabajar en el proyecto. Avisaremos si hace falta algún material adicional.',
   },
   {
     q: '¿Tiene coste participar?',
@@ -54,20 +54,24 @@ export function Faq() {
       <div className="lg:col-span-4 lg:pt-3">
         <SectionHeading id="faq-title" title="Dudas, resueltas." />
       </div>
-      <div className="grid grid-cols-1 gap-x-8 lg:col-span-7 lg:col-start-6 md:grid-cols-2">
-        {FAQS.map((f) => (
-          <details key={f.q} className="group border-b border-luz/15">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-base font-bold leading-snug tracking-tight marker:hidden md:text-lg [&::-webkit-details-marker]:hidden">
-              {f.q}
-              <span
-                aria-hidden="true"
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-amarillo text-noche transition-[transform,background-color] duration-300 group-open:rotate-45 group-open:bg-magenta group-open:text-noche"
-              >
-                <Icon name="Plus" className="size-3.5" />
-              </span>
-            </summary>
-            <p className="max-w-2xl pb-4 pr-10 text-sm leading-relaxed text-luz/75">{f.a}</p>
-          </details>
+      <div className="flex flex-col gap-x-8 md:grid md:grid-cols-2 md:items-start lg:col-span-7 lg:col-start-6">
+        {[0, 1].map((column) => (
+          <div key={column} className="contents md:block">
+            {FAQS.map((f, index) => index % 2 === column && (
+              <details key={f.q} style={{ order: index }} className="group border-b border-luz/15">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-base font-bold leading-snug tracking-tight marker:hidden md:text-lg [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span
+                    aria-hidden="true"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-amarillo text-noche transition-[transform,background-color] duration-300 group-open:rotate-45 group-open:bg-magenta group-open:text-noche"
+                  >
+                    <Icon name="Plus" className="size-3.5" />
+                  </span>
+                </summary>
+                <p className="max-w-2xl pb-4 pr-10 text-sm leading-relaxed text-luz/75">{f.a}</p>
+              </details>
+            ))}
+          </div>
         ))}
       </div>
     </section>

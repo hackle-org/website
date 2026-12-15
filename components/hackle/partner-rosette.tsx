@@ -1,4 +1,6 @@
 import Image from 'next/image'
+import Link from 'next/link'
+import { TEAM_HREF } from './community'
 import type { CSSProperties } from 'react'
 import { GLASS, type GlassColor } from '@/lib/geometry'
 import { publicAsset } from '@/lib/public-asset'
@@ -114,9 +116,9 @@ export function PartnerRosette({ partners }: { partners: Partner[] }) {
       aria-label="Rosetón de patrocinadores de HackLE"
     >
       <div className={glass.window}>
-        <a href="#equipo" aria-label="Ver equipo organizador de HackLE" className={glass.center}>
+        <Link href={TEAM_HREF} aria-label="Ver equipo organizador de HackLE" className={glass.center}>
           <Image src={publicAsset('/images/hackle-logo.png')} alt="" fill unoptimized draggable={false} />
-        </a>
+        </Link>
         <InnerRing partners={partners.filter((partner) => partner.contributionTier === 'inner')} />
         <OuterRing partners={partners.filter((partner) => partner.contributionTier === 'outer')} />
       </div>

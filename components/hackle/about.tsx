@@ -16,8 +16,7 @@ export function About() {
             className="reveal-up font-display text-4xl font-extrabold leading-[0.98] tracking-tight text-balance md:text-6xl lg:text-[5.25rem]"
             style={{ ['--d' as string]: 1 } as CSSProperties}
           >
-            Un hackathon para convertir ideas en prototipos.{' '}
-            <span className="text-cian/45">Una comunidad para que sigan creciendo.</span>
+            Un hackathon para convertir ideas en prototipos.
           </h2>
           <div
             className="reveal-up grid gap-6 text-base leading-relaxed text-luz/80 md:grid-cols-2 md:text-lg"
@@ -44,22 +43,15 @@ export function About() {
         </Reveal>
 
         <Reveal className="relative lg:col-span-5 lg:pt-16">
-          <div className="mask-arch relative aspect-[4/5] overflow-hidden rounded-t-full bg-magenta">
-            <div data-parallax="-0.05" className="absolute -inset-8">
-              <Image
-                src={publicAsset('/images/vidriera-natural/colaboracion.png')}
-                alt="Equipo diverso colaborando alrededor de una mesa con portátiles y bocetos"
-                fill
-                sizes="(min-width: 1024px) 36vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+          <div data-parallax="-0.05" className="mask-arch relative aspect-[3/4] overflow-hidden rounded-t-full">
+            <Image
+              src={publicAsset('/images/vidriera-natural/catedral-digital.webp')}
+              alt="Vidriera de una ingeniera que observa un modelo 3D de la Catedral de León en su portátil frente a la propia catedral"
+              fill
+              sizes="(min-width: 1024px) 36vw, 100vw"
+              className="object-cover object-right"
+            />
           </div>
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-6 -left-6 hidden size-24 rounded-full bg-amarillo md:block"
-            data-parallax="0.08"
-          />
         </Reveal>
       </div>
     </section>

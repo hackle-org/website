@@ -2,6 +2,9 @@ import type { CSSProperties } from 'react'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
+const SHOW_TEAM = false
+export const TEAM_HREF = SHOW_TEAM ? '#equipo' : '/manifiesto#who-makes-it-possible'
+
 const ROLES = [
   { name: 'Organización', color: 'bg-violeta', shape: 'rounded-t-full' },
   { name: 'Mentoría', color: 'bg-amarillo', shape: 'rounded-full' },
@@ -10,6 +13,8 @@ const ROLES = [
 ]
 
 export function Team() {
+  if (!SHOW_TEAM) return null
+
   return (
     <section id="equipo" aria-labelledby="equipo-title" className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-36">
       <SectionHeading
