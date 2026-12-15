@@ -15,16 +15,32 @@ const FAQS = [
     a: 'Sí. Al inicio del evento habrá un espacio para conocer a otras personas participantes y formar equipos equilibrados.',
   },
   {
-    q: '¿Cuándo y dónde se celebra la próxima edición?',
-    a: 'Se celebrará en León. La fecha y la sede se anunciarán próximamente en esta web y en nuestros canales.',
+    q: '¿Cuándo y dónde se realiza?',
+    a: 'La próxima edición tendrá lugar en 2027 en la EIIIA, en el Campus de Vegazana de León. La fecha concreta se anunciará cuando esté confirmada.',
+  },
+  {
+    q: '¿La preinscripción me asegura una plaza?',
+    a: 'No. La preinscripción nos ayuda a conocer el interés, pero la plaza solo quedará confirmada cuando recibas la confirmación de la organización. Publicaremos los detalles del proceso con la convocatoria.',
+  },
+  {
+    q: 'Si hay más solicitudes que plazas, ¿cómo se elegirán las personas participantes?',
+    a: 'El aforo y los criterios de asignación se comunicarán junto con la convocatoria, antes de abrir la inscripción.',
+  },
+  {
+    q: '¿Qué hay que llevar?',
+    a: 'Te recomendamos llevar tu portátil y su cargador para trabajar en el proyecto. Avisaremos si hace falta algún material adicional.',
   },
   {
     q: '¿Tiene coste participar?',
-    a: 'Las condiciones de participación se publicarán junto a la convocatoria oficial.',
+    a: 'No. Participar en HackLE es gratuito.',
   },
   {
     q: '¿Cómo puede colaborar mi empresa?',
     a: 'Proponiendo retos, aportando mentores, patrocinando premios o apoyando a la comunidad durante el año. Escríbenos y lo hablamos.',
+  },
+  {
+    q: '¿Tienes otras dudas?',
+    a: 'Escríbenos por LinkedIn y te ayudaremos. Publicaremos el correo electrónico de contacto próximamente.',
   },
 ]
 
@@ -33,24 +49,24 @@ export function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="mx-auto grid max-w-[1440px] gap-12 border-t border-luz/10 px-4 py-24 md:px-8 md:py-32 lg:grid-cols-12"
+      className="mx-auto grid max-w-[1440px] gap-8 border-t border-luz/10 px-4 py-16 md:px-8 md:py-20 lg:grid-cols-12 lg:gap-10"
     >
-      <div className="lg:col-span-4">
-        <SectionHeading id="faq-title" kicker="Preguntas frecuentes" title="Dudas, resueltas." />
+      <div className="lg:col-span-4 lg:pt-3">
+        <SectionHeading id="faq-title" title="Dudas, resueltas." />
       </div>
-      <div className="flex flex-col lg:col-span-7 lg:col-start-6">
+      <div className="grid grid-cols-1 gap-x-8 lg:col-span-7 lg:col-start-6 md:grid-cols-2">
         {FAQS.map((f) => (
-          <details key={f.q} className="group border-t border-luz/15 last:border-b">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl font-bold tracking-tight marker:hidden md:text-2xl [&::-webkit-details-marker]:hidden">
+          <details key={f.q} className="group border-b border-luz/15">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-base font-bold leading-snug tracking-tight marker:hidden md:text-lg [&::-webkit-details-marker]:hidden">
               {f.q}
               <span
                 aria-hidden="true"
-                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-amarillo text-noche transition-[transform,background-color] duration-300 group-open:rotate-45 group-open:bg-magenta group-open:text-noche"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-amarillo text-noche transition-[transform,background-color] duration-300 group-open:rotate-45 group-open:bg-magenta group-open:text-noche"
               >
-                <Icon name="Plus" className="size-4" />
+                <Icon name="Plus" className="size-3.5" />
               </span>
             </summary>
-            <p className="max-w-2xl pb-7 pr-12 leading-relaxed text-luz/75">{f.a}</p>
+            <p className="max-w-2xl pb-4 pr-10 text-sm leading-relaxed text-luz/75">{f.a}</p>
           </details>
         ))}
       </div>

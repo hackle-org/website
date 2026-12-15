@@ -27,8 +27,6 @@ export function Program() {
         <div className="mx-auto grid max-w-[1440px] gap-14 px-4 py-24 md:px-8 md:py-32 lg:grid-cols-12">
           <SectionHeading
             id="programa-title"
-            kicker="Programa"
-            kickerClassName="text-cian"
             title="Dos fases, un proyecto."
             intro="Con la convocatoria publicaremos la duración de la primera fase y el horario de la jornada presencial."
             className="lg:col-span-5"
@@ -65,8 +63,6 @@ export function Program() {
         <div className="mx-auto grid max-w-[1440px] gap-14 px-4 py-24 md:px-8 md:py-32 lg:grid-cols-12">
           <SectionHeading
             id="programa-title"
-            kicker="Programa"
-            kickerClassName="text-cian"
             title="El programa está en preparación."
             intro="Compartiremos el formato, los horarios y las actividades cuando estén definidos."
             className="lg:col-span-5"

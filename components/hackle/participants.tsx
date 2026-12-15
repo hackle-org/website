@@ -25,7 +25,6 @@ export function Participants() {
         <div className="flex flex-col gap-10 lg:col-span-6">
           <SectionHeading
             id="participa-title"
-            kicker="Participantes"
             title="Si tienes ganas de construir, tienes sitio."
             intro="HackLE reúne perfiles muy distintos. Cuanto más variada es la vidriera, más luz deja pasar."
           />

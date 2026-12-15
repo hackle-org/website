@@ -14,7 +14,6 @@ export function Team() {
     <section id="equipo" aria-labelledby="equipo-title" className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-36">
       <SectionHeading
         id="equipo-title"
-        kicker="Equipo organizador"
         title="Pronto conocerás a quienes hacen posible HackLE."
         intro="Estamos formando el equipo de la próxima edición. ¿Quieres formar parte?"
         className="max-w-4xl"

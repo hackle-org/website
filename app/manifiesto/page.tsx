@@ -41,10 +41,6 @@ export default function ManifestoPage() {
           </div>
 
           <div className="relative mx-auto max-w-[1440px] px-4 pb-20 pt-16 md:px-8 md:pb-28 md:pt-24">
-            <p className="mb-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-magenta">
-              <span aria-hidden="true" className="inline-block size-2.5 rotate-45 bg-current" />
-              HackLE 2027 / Manifiesto
-            </p>
             <div className="grid items-end gap-10 lg:grid-cols-12">
               <h1
                 id="manifesto-title"

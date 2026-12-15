@@ -61,8 +61,6 @@ export function Sponsors() {
       <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <SectionHeading
           id="sponsors-title"
-          kicker="Aliados de HackLE"
-          kickerClassName="text-lima"
           title="Construyamos León juntos."
           className="max-w-3xl"
         />

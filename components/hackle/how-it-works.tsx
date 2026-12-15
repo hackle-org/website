@@ -20,7 +20,6 @@ export function HowItWorks() {
     >
       <SectionHeading
         id="how-title"
-        kicker="Funcionamiento"
         title="Cinco pasos, de la idea a la demo."
         intro="Un formato pensado para que cualquier persona pueda participar, aprender y llevarse algo construido."
 

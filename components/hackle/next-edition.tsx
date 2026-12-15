@@ -19,10 +19,6 @@ export function NextEdition() {
         </Reveal>
 
         <Reveal className="flex flex-col justify-center gap-8 lg:col-span-5 lg:col-start-8">
-          <p className="reveal-up inline-flex w-fit items-center gap-2 border border-lima px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-cian">
-            <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-lima" />
-            Próxima edición · en preparación
-          </p>
           <h2
             id="edition-title"
             className="reveal-up font-display text-4xl font-extrabold leading-[0.95] tracking-tight text-balance md:text-6xl"

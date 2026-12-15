@@ -16,8 +16,6 @@ export function Contact() {
           <div className="flex flex-col items-start gap-8">
             <SectionHeading
               id="contacto-title"
-              kicker="Contacto"
-              kickerClassName="text-amarillo"
               title={<>Hablemos<span className="text-magenta">.</span></>}
               intro="¿Tienes dudas sobre la inscripción? ¿Quieres proponer un reto o colaborar con HackLE? Cuéntanos qué tienes en mente."
             />

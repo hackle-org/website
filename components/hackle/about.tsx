@@ -11,10 +11,6 @@ export function About() {
     <section id="hackathon" aria-labelledby="about-title" className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-36">
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
         <Reveal className="flex flex-col gap-10 lg:col-span-7">
-          <p className="reveal-up flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-magenta">
-            <span aria-hidden="true" className="inline-block size-2.5 rotate-45 bg-current" />
-            ¿Quiénes somos?
-          </p>
           <h2
             id="about-title"
             className="reveal-up font-display text-4xl font-extrabold leading-[0.98] tracking-tight text-balance md:text-6xl lg:text-[5.25rem]"
@@ -122,10 +118,6 @@ export function Mission() {
         </div>
         <div className="relative mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-32">
           <Reveal className="flex max-w-3xl flex-col gap-5">
-            <p className="reveal-up flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-amarillo">
-              <span aria-hidden="true" className="inline-block size-2.5 rotate-45 bg-current" />
-              Por qué existimos
-            </p>
             <h2
               id="mission-title"
               className="reveal-up font-display text-4xl font-extrabold leading-[0.95] tracking-tight text-balance md:text-6xl lg:text-7xl"

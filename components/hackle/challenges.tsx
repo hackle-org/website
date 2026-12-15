@@ -120,8 +120,6 @@ export function Challenges() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             id="retos-title"
-            kicker="Retos"
-            kickerClassName="text-amarillo"
             title="Los retos se anunciarán más adelante."
           />
           <p className="max-w-lg leading-relaxed text-pretty text-luz/80 lg:max-w-xs xl:max-w-sm">
