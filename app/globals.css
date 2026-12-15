@@ -96,30 +96,15 @@
   navigation: auto;
 }
 
-/* --- Vidriera: fragment reveal system --- */
-.frag {
-  transform-box: fill-box;
-  transform-origin: center;
+.mission-rosette {
   opacity: 0;
-  transform: scale(0.4) rotate(-12deg);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    fill 0.5s ease;
-  transition-delay: calc(var(--i, 0) * 18ms);
-  stroke: var(--noche);
-  stroke-width: 2.4;
-  stroke-linejoin: round;
-  paint-order: stroke;
-}
-.is-visible .frag {
-  opacity: 1;
-  transform: none;
+  transform: scale(0.8);
+  transition: opacity 0.7s ease, transform 0.9s ease-out;
 }
 
-.is-visible .rose-seg:hover {
-  transform: scale(1.18);
-  transition-delay: 0s;
+.is-visible .mission-rosette {
+  opacity: 1;
+  transform: none;
 }
 
 .reveal-up {
@@ -193,7 +178,7 @@
   html {
     scroll-behavior: auto;
   }
-  .frag,
+  .mission-rosette,
   .reveal-up,
   .mask-circle,
   .mask-arch,

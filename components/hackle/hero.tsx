@@ -1,7 +1,7 @@
 import { publicAsset } from '@/lib/public-asset'
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
-import { ArrowDownRight } from 'lucide-react'
+import { Icon } from './icon'
 import { cn } from '@/lib/utils'
 import { Reveal } from './reveal'
 
@@ -49,20 +49,20 @@ export function Hero() {
           <div className="reveal-up flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-[0.22em] text-luz/70">
             <span>León · España</span>
             <span aria-hidden="true" className="h-px w-10 bg-plomo/30" />
-            <span>Próxima edición · fecha por anunciar</span>
+            <span>1ª Edición · 2027</span>
           </div>
           <h1 id="hero-title" className="font-display font-extrabold leading-[0.78] tracking-[-0.045em]">
             <span className="mask-circle block text-[clamp(5rem,13.5vw,13.5rem)]" style={{ ['--d' as string]: 1 } as CSSProperties}>
               Hack<span className="text-magenta">LE</span>
             </span>
-            <span className="sr-only">Ideas en marcha. Hackathon, comunidad, futuro.</span>
+            <span className="sr-only">Ideas en marcha. Construye, Aprende, Innova.</span>
           </h1>
           <div
             className="reveal-up flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
             style={{ ['--d' as string]: 3 } as CSSProperties}
           >
             <p className="max-w-sm text-base leading-relaxed text-pretty text-luz/80 md:text-lg">
-              El hackathon y la comunidad tecnológica de León. Conectamos talento, tecnología, innovación y empresas.
+              El hackathon de León. Conectamos talento, tecnología, innovación y empresas.
             </p>
             <div className="flex flex-wrap gap-2">
               <a
@@ -70,7 +70,7 @@ export function Hero() {
                 className="inline-flex items-center gap-2 bg-magenta px-5 py-3 text-sm font-semibold text-noche transition-colors hover:bg-violeta"
               >
                 Quiero participar
-                <ArrowDownRight className="size-4" aria-hidden="true" />
+                <Icon name="ArrowDownRight" className="size-4" />
               </a>
               <a
                 href="#hackathon"
@@ -136,13 +136,13 @@ export function Hero() {
         />
 
         {/* Tagline */}
-        <Tile className="col-span-2 bg-plomo lg:col-span-4 lg:col-start-1 lg:row-start-6" delay={5}>
-          <p className="flex h-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-5 font-display text-2xl font-bold tracking-tight text-luz md:px-6 md:text-3xl lg:text-[clamp(1.25rem,2vw,2rem)]">
-            <span>Hackathon</span>
-            <span aria-hidden="true" className="size-2 rounded-full bg-amarillo" />
-            <span>Comunidad</span>
-            <span aria-hidden="true" className="size-2 rounded-full bg-cian" />
-            <span>Futuro</span>
+        <Tile className="col-span-2 bg-plomo [container-type:inline-size] lg:col-span-4 lg:col-start-1 lg:row-start-6" delay={5}>
+          <p className="flex h-full items-center gap-x-[0.4em] whitespace-nowrap px-[5%] py-5 font-display text-[length:min(5.8cqi,1.875rem)] font-bold tracking-tight text-luz">
+            <span>Aprende</span>
+            <span aria-hidden="true" className="size-[0.3em] shrink-0 rounded-full bg-amarillo" />
+            <span>Construye</span>
+            <span aria-hidden="true" className="size-[0.3em] shrink-0 rounded-full bg-cian" />
+            <span>Innova</span>
           </p>
         </Tile>
       </div>

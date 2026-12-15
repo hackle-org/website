@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { Icon } from './icon'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
@@ -25,7 +25,6 @@ export function Participants() {
         <div className="flex flex-col gap-10 lg:col-span-6">
           <SectionHeading
             id="participa-title"
-            kicker="Participantes"
             title="Si tienes ganas de construir, tienes sitio."
             intro="HackLE reúne perfiles muy distintos. Cuanto más variada es la vidriera, más luz deja pasar."
           />
@@ -46,7 +45,7 @@ export function Participants() {
             className="group inline-flex w-fit items-center gap-2 bg-violeta px-6 py-3.5 text-sm font-semibold text-noche transition-colors hover:bg-magenta"
           >
             Quiero participar
-            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            <Icon name="ArrowUpRight" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
 

@@ -1,64 +1,9 @@
-import { publicAsset } from '@/lib/public-asset'
-import Image from 'next/image'
 import type { CSSProperties } from 'react'
-import { ArrowUpRight } from 'lucide-react'
-import { Divider } from './divider'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
-const ACTIVITIES = ['Encuentros', 'Talleres', 'Mentorías', 'Charlas', 'Proyectos abiertos']
-
-export function Community() {
-  return (
-    <div>
-      <Divider shape="arcos" className="text-plomo" />
-      <section id="comunidad" aria-labelledby="comunidad-title" className="overflow-hidden bg-plomo text-luz">
-        <div className="mx-auto grid max-w-[1440px] gap-14 px-4 py-24 md:px-8 md:py-32 lg:grid-cols-12 lg:items-center">
-          <div className="flex flex-col gap-10 lg:col-span-6">
-            <SectionHeading
-              id="comunidad-title"
-              kicker="Comunidad"
-              kickerClassName="text-amarillo"
-              title="El hackathon dura un fin de semana. La comunidad, todo el año."
-              intro="HackLE es también una comunidad abierta para quienes quieren aprender, compartir y crear tecnología desde León."
-            />
-            <Reveal as="ul" className="flex flex-wrap gap-2">
-              {ACTIVITIES.map((a, i) => (
-                <li
-                  key={a}
-                  className="reveal-up rounded-full border border-luz/40 px-4 py-2 text-sm font-semibold transition-colors hover:bg-noche hover:text-magenta"
-                  style={{ ['--d' as string]: i } as CSSProperties}
-                >
-                  {a}
-                </li>
-              ))}
-            </Reveal>
-            <a
-              href="#contacto"
-              className="group inline-flex w-fit items-center gap-2 bg-noche px-6 py-3.5 text-sm font-semibold text-magenta transition-colors hover:bg-amarillo hover:text-noche"
-            >
-              Únete a la comunidad
-              <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-            </a>
-          </div>
-          <Reveal className="relative lg:col-span-5 lg:col-start-8">
-            <div className="mask-circle relative aspect-square overflow-hidden rounded-full">
-              <div data-parallax="-0.05" className="absolute -inset-8">
-                <Image
-                  src={publicAsset('/images/vidriera-natural/colaboracion.png')}
-                  alt="Personas de la comunidad trabajando juntas"
-                  fill
-                  sizes="(min-width: 1024px) 36vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </div>
-  )
-}
+const SHOW_TEAM = false
+export const TEAM_HREF = SHOW_TEAM ? '#equipo' : '/manifiesto#who-makes-it-possible'
 
 const ROLES = [
   { name: 'Organización', color: 'bg-violeta', shape: 'rounded-t-full' },
@@ -68,11 +13,12 @@ const ROLES = [
 ]
 
 export function Team() {
+  if (!SHOW_TEAM) return null
+
   return (
     <section id="equipo" aria-labelledby="equipo-title" className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-36">
       <SectionHeading
         id="equipo-title"
-        kicker="Equipo organizador"
         title="Pronto conocerás a quienes hacen posible HackLE."
         intro="Estamos formando el equipo de la próxima edición. ¿Quieres formar parte?"
         className="max-w-4xl"

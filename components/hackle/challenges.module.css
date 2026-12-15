@@ -1,0 +1,190 @@
+.pane {
+  border-radius: 50% 50% 0 0 / 8rem 8rem 0 0;
+}
+
+.glass {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 6rem;
+}
+
+.data {
+  display: flex;
+  gap: 1.5%;
+  width: 100%;
+  aspect-ratio: 1.6;
+  border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+  overflow: hidden;
+}
+
+.data > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2.4%;
+  color: var(--violeta);
+}
+
+.data > span:nth-child(even) { color: var(--cian); }
+.data > span:nth-child(3n) { color: var(--magenta); }
+
+.data > span::before,
+.data > span::after {
+  content: '';
+  border-radius: 100vw;
+  background: currentColor;
+}
+
+.data > span::before {
+  flex-grow: calc(100 - var(--level));
+  border-radius: 0 0 100vw 100vw;
+  opacity: 0.55;
+}
+
+.data > span::after { flex-grow: var(--level); }
+
+.data span span {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--amarillo);
+}
+
+.landscape {
+  position: relative;
+  width: min(94%, 20rem);
+  aspect-ratio: 3.2;
+}
+
+.landscape span {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 0 0 5px var(--noche);
+}
+
+.landscape span:first-child {
+  width: 23%;
+  aspect-ratio: 1;
+  bottom: 16%;
+  left: 28%;
+  border-radius: 50%;
+}
+
+.landscape span:nth-child(2) { width: 57%; height: 83%; right: 6%; }
+.landscape span:nth-child(3) { width: 53%; height: 68%; left: 0; }
+.landscape span:last-child { width: 61%; height: 46%; right: 0; }
+
+.rose {
+  position: relative;
+  width: min(100%, 18rem);
+  aspect-ratio: 1;
+}
+
+.rose::before {
+  content: '';
+  position: absolute;
+  inset: 40%;
+  border-radius: 50%;
+  background: var(--luz);
+}
+
+.rose span {
+  position: absolute;
+  inset: 0 44% 50%;
+  transform-origin: bottom;
+  color: var(--magenta);
+}
+
+.rose span:nth-child(even) { color: var(--violeta); }
+.rose span:nth-child(3n) { color: var(--cian); }
+
+.rose span::before,
+.rose span::after {
+  content: '';
+  position: absolute;
+}
+
+.rose span::before {
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--amarillo);
+}
+
+.rose span::after {
+  inset: 29% 0 26%;
+  background: currentColor;
+  border-radius: 50% / 28% 28% 72% 72%;
+}
+
+.wellness {
+  display: flex;
+  width: min(94%, 18rem);
+  gap: 5%;
+}
+
+.cross,
+.leaves {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 1;
+}
+
+.cross::before,
+.cross::after,
+.leaves::before,
+.leaves::after {
+  content: '';
+  position: absolute;
+}
+
+.cross::before,
+.cross::after {
+  inset: 32% 0;
+  background: var(--amarillo);
+  border-radius: 100vw;
+}
+
+.cross::after { rotate: 90deg; }
+.leaves:last-child { scale: -1 1; }
+
+.leaves::before {
+  inset: 0 0 53% 24%;
+  border-radius: 0 100vw;
+  background: var(--magenta);
+}
+
+.leaves::after {
+  inset: 53% 0 0;
+  border-radius: 100vw 0;
+  background: var(--cian);
+}
+
+@media (width < 64rem) {
+  .glass { min-height: 9rem; }
+  .data { width: min(94%, 15rem); }
+  .rose { width: 9rem; }
+}
+
+@media (width >= 64rem) {
+  .pane { border-radius: 50% 50% 0 0 / 6rem 6rem 0 0; }
+  .tall { border-radius: 50% 50% 0 0 / 36% 36% 0 0; }
+  .wellness { width: min(80%, 17rem); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .data > span::before,
+  .landscape span:first-child,
+  .rose,
+  .cross {
+    transition-duration: 700ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pane:hover .data > span:nth-child(even)::before { flex-grow: 32; }
+  .pane:hover .data > span:nth-child(odd)::before { flex-grow: 90; }
+  .pane:hover .landscape span:first-child { translate: 0 -18%; }
+  .pane:hover .rose { rotate: 30deg; }
+  .pane:hover .cross { scale: 1.15; }
+}

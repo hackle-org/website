@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Icon } from './icon'
 import { cn } from '@/lib/utils'
 import { LogoMark } from './logo-mark'
 
@@ -10,7 +10,7 @@ const LINKS = [
   { href: '#edicion', label: 'Edición' },
   { href: '#retos', label: 'Retos' },
   { href: '#programa', label: 'Programa' },
-  { href: '#comunidad', label: 'Comunidad' },
+  { href: '#patrocinadores', label: 'Patrocinadores' },
   { href: '#faq', label: 'FAQ' },
 ]
 
@@ -85,7 +85,7 @@ export function Nav() {
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <Icon name="X" className="size-5" /> : <Icon name="Menu" className="size-5" />}
           </button>
         </div>
       </nav>

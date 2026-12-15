@@ -32,7 +32,6 @@ export const metadata: Metadata = {
     icon: [
       { url: publicAsset('/icon-light-32x32.png'), media: '(prefers-color-scheme: light)' },
       { url: publicAsset('/icon-dark-32x32.png'), media: '(prefers-color-scheme: dark)' },
-      { url: publicAsset('/icon.svg'), type: 'image/svg+xml' },
     ],
     apple: publicAsset('/apple-icon.png'),
   },
