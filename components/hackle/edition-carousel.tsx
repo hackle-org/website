@@ -1,7 +1,7 @@
 'use client'
 
 import { publicAsset } from '@/lib/public-asset'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { Icon } from './icon'
 import Image from 'next/image'
 import { useState } from 'react'
 
@@ -40,10 +40,10 @@ export function EditionCarousel() {
         </p>
         <div className="flex gap-2">
           <button type="button" className={controlClass} aria-label="Imagen anterior" onClick={() => move(-1)}>
-            <ChevronLeft className="size-5" aria-hidden="true" />
+            <Icon name="ChevronLeft" className="size-5" />
           </button>
           <button type="button" className={controlClass} aria-label="Imagen siguiente" onClick={() => move(1)}>
-            <ChevronRight className="size-5" aria-hidden="true" />
+            <Icon name="ChevronRight" className="size-5" />
           </button>
         </div>
       </div>

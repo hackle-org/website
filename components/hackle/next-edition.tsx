@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { Icon } from './icon'
 import { EditionCarousel } from './edition-carousel'
 import { Reveal } from './reveal'
 
 const DETAILS = [
   { label: 'Fecha', value: '2027' },
-  { label: 'Sede', value: 'Escuela de Ingeniería Industrial, Informática y Aeroespacial · Campus de Vegazana' },
+  { label: 'Sede', value: 'EIIIA · Campus de Vegazana' },
   { label: 'Plazas', value: 'Por confirmar' },
   { label: 'Inscripción', value: 'Próximamente' },
 ]
@@ -44,10 +44,7 @@ export function NextEdition() {
             style={{ ['--d' as string]: 3 } as CSSProperties}
           >
             <span className="border-b-2 border-current pb-0.5">Avísame cuando abra la inscripción</span>
-            <ArrowUpRight
-              className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
+            <Icon name="ArrowUpRight" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </Reveal>
       </div>

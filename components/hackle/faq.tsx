@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Icon } from './icon'
 import { SectionHeading } from './section-heading'
 
 const FAQS = [
@@ -47,7 +47,7 @@ export function Faq() {
                 aria-hidden="true"
                 className="flex size-9 shrink-0 items-center justify-center rounded-full bg-amarillo text-noche transition-[transform,background-color] duration-300 group-open:rotate-45 group-open:bg-magenta group-open:text-noche"
               >
-                <Plus className="size-4" />
+                <Icon name="Plus" className="size-4" />
               </span>
             </summary>
             <p className="max-w-2xl pb-7 pr-12 leading-relaxed text-luz/75">{f.a}</p>

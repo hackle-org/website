@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { Icon } from './icon'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
@@ -46,7 +46,7 @@ export function Participants() {
             className="group inline-flex w-fit items-center gap-2 bg-violeta px-6 py-3.5 text-sm font-semibold text-noche transition-colors hover:bg-magenta"
           >
             Quiero participar
-            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            <Icon name="ArrowUpRight" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
 

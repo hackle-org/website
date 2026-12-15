@@ -1,11 +1,10 @@
 import { publicAsset } from '@/lib/public-asset'
-import { ArrowRight } from 'lucide-react'
+import { Icon } from './icon'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { Divider } from './divider'
 import { Reveal } from './reveal'
-import { Rosette } from './rosette'
 
 export function About() {
   return (
@@ -43,7 +42,7 @@ export function About() {
               className="inline-flex items-center gap-2 border border-luz/25 px-5 py-3 text-sm font-semibold transition-colors hover:border-amarillo hover:text-amarillo focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amarillo"
             >
               Leer el manifiesto
-              <ArrowRight aria-hidden="true" className="size-4" />
+              <Icon name="ArrowRight" className="size-4" />
             </Link>
           </div>
         </Reveal>
@@ -108,9 +107,18 @@ export function Mission() {
         <div
           aria-hidden="true"
           data-parallax="0.06"
-          className="pointer-events-none absolute -right-40 top-10 w-[34rem] opacity-25 md:-right-24 md:w-[44rem]"
+          className="pointer-events-none absolute -right-40 top-10 w-[34rem] opacity-25 mix-blend-lighten md:-right-24 md:w-[44rem]"
         >
-          <Rosette interactive={false} palette={['cian', 'lima', 'amarillo', 'magenta']} line="cian" lead="amarillo" />
+          <Reveal className="aspect-square" threshold={0.1}>
+            <Image
+              src={publicAsset('/images/hackle-logo.png')}
+              alt=""
+              width={1495}
+              height={1495}
+              className="mission-rosette h-full w-full rounded-full object-contain"
+              style={{ rotate: 'calc(var(--scroll, 0) * 0.04deg)' }}
+            />
+          </Reveal>
         </div>
         <div className="relative mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-32">
           <Reveal className="flex max-w-3xl flex-col gap-5">

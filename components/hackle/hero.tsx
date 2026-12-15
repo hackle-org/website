@@ -1,7 +1,7 @@
 import { publicAsset } from '@/lib/public-asset'
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
-import { ArrowDownRight } from 'lucide-react'
+import { Icon } from './icon'
 import { cn } from '@/lib/utils'
 import { Reveal } from './reveal'
 
@@ -62,7 +62,7 @@ export function Hero() {
             style={{ ['--d' as string]: 3 } as CSSProperties}
           >
             <p className="max-w-sm text-base leading-relaxed text-pretty text-luz/80 md:text-lg">
-              El hackathon y la comunidad tecnológica de León. Conectamos talento, tecnología, innovación y empresas.
+              El hackathon de León. Conectamos talento, tecnología, innovación y empresas.
             </p>
             <div className="flex flex-wrap gap-2">
               <a
@@ -70,7 +70,7 @@ export function Hero() {
                 className="inline-flex items-center gap-2 bg-magenta px-5 py-3 text-sm font-semibold text-noche transition-colors hover:bg-violeta"
               >
                 Quiero participar
-                <ArrowDownRight className="size-4" aria-hidden="true" />
+                <Icon name="ArrowDownRight" className="size-4" />
               </a>
               <a
                 href="#hackathon"

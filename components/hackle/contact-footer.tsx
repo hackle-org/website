@@ -1,4 +1,5 @@
 import { publicAsset } from '@/lib/public-asset'
+import { Icon } from './icon'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Divider } from './divider'
@@ -6,47 +7,49 @@ import { LogoMark } from './logo-mark'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
-const CHANNELS = [
-  { label: 'Correo electrónico', value: 'Por confirmar' },
-  { label: 'LinkedIn', value: 'Próximamente', href: 'https://www.linkedin.com/company/hackleon/home' },
-  { label: 'Comunidad online', value: 'Próximamente' },
-]
-
 export function Contact() {
   return (
     <div>
       <Divider shape="semicirculos" className="text-plomo" />
-      <section id="contacto" aria-labelledby="contacto-title" className="relative overflow-hidden bg-plomo text-luz">
-        <div className="relative mx-auto grid max-w-[1440px] gap-14 px-4 py-24 md:px-8 md:py-32 lg:grid-cols-12">
-          <div className="flex flex-col gap-10 lg:col-span-6">
+      <section id="contacto" aria-labelledby="contacto-title" className="bg-plomo text-luz">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-12 border-b border-luz/15 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-2 lg:gap-16">
+          <div className="flex flex-col items-start gap-8">
             <SectionHeading
               id="contacto-title"
               kicker="Contacto"
               kickerClassName="text-amarillo"
-              title="Hablemos. Las buenas ideas empiezan con una conversación."
-              intro="Para participar, colaborar, proponer un reto o unirte al equipo. Muy pronto publicaremos nuestros canales oficiales."
+              title={<>Hablemos<span className="text-magenta">.</span></>}
+              intro="¿Tienes dudas sobre la inscripción? ¿Quieres proponer un reto o colaborar con HackLE? Cuéntanos qué tienes en mente."
             />
-            <dl className="flex flex-col">
-              {CHANNELS.map((c) => (
-                <div key={c.label} className="flex items-baseline justify-between gap-6 border-t border-luz/20 py-4 last:border-b">
-                  <dt className="font-display text-lg font-bold">{c.label}</dt>
-                  <dd className="text-sm font-semibold uppercase tracking-[0.16em] text-luz/60">{c.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <Reveal className="relative lg:col-span-5 lg:col-start-8">
-            <div className="mask-arch relative aspect-[4/5] overflow-hidden rounded-t-full bg-cian">
-              <div data-parallax="-0.05" className="absolute -inset-8">
-                <Image
-                  src={publicAsset('/images/vidriera-natural/montanas.png')}
-                  alt="Montañas leonesas al amanecer"
-                  fill
-                  sizes="(min-width: 1024px) 36vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
+            <div className="flex flex-col items-start gap-5">
+              <a
+                href="https://www.linkedin.com/company/hackleon/home"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-magenta px-5 py-4 text-sm font-bold text-noche transition-colors hover:bg-amarillo focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amarillo md:px-6 md:text-base"
+              >
+                Escríbenos por LinkedIn
+                <Icon name="ArrowUpRight" className="size-5" />
+              </a>
+              <p className="flex items-center gap-2.5 text-sm text-luz/70">
+                <Icon name="Mail" className="size-4 shrink-0" />
+                Correo electrónico · Próximamente
+              </p>
             </div>
+          </div>
+          <Reveal
+            role="img"
+            aria-label="Vidriera de las montañas leonesas"
+            className="reveal-up @container flex aspect-video items-end justify-between"
+          >
+            {/* Los tres arcos comparten el mismo encuadre para mantener el horizonte. */}
+            {['left-0', 'left-1/2 -translate-x-1/2', 'right-0'].map((position) => (
+              <div key={position} className="relative h-4/5 w-[32%] overflow-hidden rounded-t-full even:h-full">
+                <div className={`absolute bottom-0 aspect-video w-[100cqi] ${position}`}>
+                  <Image src={publicAsset('/images/vidriera-natural/montanas.png')} alt="" fill className="object-cover" />
+                </div>
+              </div>
+            ))}
           </Reveal>
         </div>
       </section>
@@ -65,8 +68,8 @@ const FOOTER_LINKS = [
   { href: '/manifiesto', label: 'Manifiesto' },
 ]
 
-const socialLinkClassName =
-  'inline-flex size-11 items-center justify-center rounded-full text-luz transition-colors hover:text-amarillo focus-visible:outline-2 focus-visible:outline-amarillo'
+const footerLinkClassName =
+  'inline-flex min-h-11 items-center gap-2 text-luz transition-colors hover:text-amarillo focus-visible:outline-2 focus-visible:outline-amarillo'
 
 export function Footer() {
   return (
@@ -93,31 +96,27 @@ export function Footer() {
             <LogoMark className="size-6" />
             <span>Ideas en marcha · Hackathon · Comunidad · Futuro</span>
           </div>
-          <nav aria-label="Redes sociales de HackLE" className="flex items-center gap-2">
+          <nav aria-label="Contacto y redes de HackLE" className="flex items-center gap-6">
+            <Link href="/#contacto" className={footerLinkClassName}>Contacto</Link>
             <a
               href="https://www.linkedin.com/company/hackleon/home"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn de HackLE"
-              className={socialLinkClassName}
+              className={footerLinkClassName}
             >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
+              <Icon name="LinkedIn" className="size-5" />
+              LinkedIn
             </a>
             <a
               href="https://github.com/HackLE-org"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub de HackLE"
-              className={socialLinkClassName}
+              className={footerLinkClassName}
             >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
+              <Icon name="GitHub" className="size-5" />
+              GitHub
             </a>
           </nav>
           <span>{'Hecho en León, España.'}</span>

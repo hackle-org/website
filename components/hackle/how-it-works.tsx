@@ -1,3 +1,4 @@
+import { publicAsset } from '@/lib/public-asset'
 import type { CSSProperties } from 'react'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
@@ -25,22 +26,11 @@ export function HowItWorks() {
 
       />
 
-      <Reveal as="ol" className="relative mt-16 grid gap-10 md:mt-24 md:grid-cols-5 md:gap-6">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1000 60"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute left-0 top-6 hidden h-12 w-full md:block"
-        >
-          <path
-            d="M20 30 C 120 -10, 220 70, 320 30 S 520 -10, 620 30 S 820 70, 980 30"
-            fill="none"
-            stroke="var(--noche)"
-            strokeOpacity="0.2"
-            strokeWidth="1.5"
-            strokeDasharray="4 6"
-          />
-        </svg>
+      <Reveal
+        as="ol"
+        className="relative mt-16 grid gap-10 md:mt-24 md:grid-cols-5 md:gap-6 before:pointer-events-none before:absolute before:top-6 before:hidden before:h-12 before:w-full before:bg-[length:100%_100%] before:bg-no-repeat before:opacity-20 md:before:block before:bg-(image:--steps)"
+        style={{ '--steps': `url("${publicAsset('/images/ui/pasos.png')}")` } as CSSProperties}
+      >
         {STEPS.map((s, i) => (
           <li
             key={s.title}
