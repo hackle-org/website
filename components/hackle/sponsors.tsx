@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { TEAM_HREF } from './community'
 import Image from 'next/image'
 import { publicAsset } from '@/lib/public-asset'
+import { cn } from '@/lib/utils'
 import { Icon } from './icon'
 import { GLASS } from '@/lib/geometry'
 import { PartnerRosette, type Partner } from './partner-rosette'
@@ -28,6 +29,12 @@ const COLLABORATORS = [
     name: 'Código Activo',
     href: 'https://www.codigoactivo.es/',
     logo: publicAsset('/logos/colaboradores/cropped-CODIGO-ACTIVO2-COLOR.png'),
+  },
+  {
+    name: 'ADS · Asociación de Desarrollo Software',
+    href: 'https://www.linkedin.com/company/ads-ule/home/',
+    logo: publicAsset('/logos/colaboradores/ads.png'),
+    round: true,
   },
 ]
 
@@ -105,14 +112,17 @@ export function Sponsors() {
         <h3 id="collaborators-title" className="text-center text-sm font-bold uppercase tracking-[0.18em]">
           Colabora
         </h3>
-        <ul className="mt-8 grid grid-cols-2 items-center justify-items-center gap-8 md:grid-cols-4" role="list">
-          {COLLABORATORS.map(({ name, href, logo, whiteLettering }) => (
-            <li key={name} className="w-full max-w-52">
+        <ul className="mt-8 grid grid-cols-2 items-center justify-items-center gap-8 md:grid-cols-5" role="list">
+          {COLLABORATORS.map(({ name, href, logo, whiteLettering, round }) => (
+            <li key={name} className="w-full max-w-52 max-md:last:odd:col-span-2">
               <a
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative block h-20 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cian md:h-28"
+                className={cn(
+                  'relative block h-20 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cian md:h-28',
+                  round && 'mx-auto aspect-square overflow-hidden rounded-full bg-black ring-3 ring-white md:ring-4',
+                )}
               >
                 <Image
                   src={logo}
