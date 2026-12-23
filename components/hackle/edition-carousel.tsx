@@ -21,7 +21,7 @@ export function EditionCarousel() {
 
   return (
     <div role="group" aria-roledescription="carrusel" aria-label="Escuela de Ingenierías de León">
-      <div className="mask-circle relative aspect-[5/4] overflow-hidden bg-amarillo">
+      <div className="mask-circle relative aspect-[5/4] w-full overflow-hidden bg-amarillo lg:max-h-[max(16rem,100svh_-_10rem)]">
         {SLIDES.map((slide, index) => (
           <div key={slide.file} aria-hidden={active !== index} className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${active === index ? 'opacity-100' : 'opacity-0'}`}>
             <Image

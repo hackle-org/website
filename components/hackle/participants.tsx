@@ -20,7 +20,7 @@ const NOTES = [
 
 export function Participants() {
   return (
-    <section id="participa" aria-labelledby="participa-title" className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-36">
+    <section id="participa" aria-labelledby="participa-title" className="mx-auto max-w-[1440px] section-space">
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="flex flex-col gap-10 lg:col-span-6">
           <SectionHeading

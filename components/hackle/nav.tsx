@@ -93,7 +93,7 @@ export function Nav() {
       <div
         id="menu-movil"
         hidden={!open}
-        className="border-t border-luz/10 bg-noche px-4 pb-8 pt-4 lg:hidden"
+        className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-luz/10 bg-noche px-4 pb-8 pt-4 lg:hidden"
       >
         <ul className="flex flex-col">
           {LINKS.map((l) => (

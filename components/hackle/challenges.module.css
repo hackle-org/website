@@ -1,5 +1,9 @@
+.heading h2 {
+  font-size: clamp(1.75rem, min(5vw, 7.5svh), 4.5rem);
+}
+
 .pane {
-  border-radius: 50% 50% 0 0 / 8rem 8rem 0 0;
+  border-radius: 50% 50% 0 0 / min(14svh, 6rem) min(14svh, 6rem) 0 0;
 }
 
 .glass {
@@ -7,6 +11,7 @@
   place-items: center;
   flex: 1;
   min-height: 6rem;
+  padding-block: clamp(0rem, 10svh - 3.5rem, 1.5rem);
 }
 
 .data {
@@ -77,7 +82,7 @@
 
 .rose {
   position: relative;
-  width: min(100%, 18rem);
+  width: clamp(6rem, 27svh, 18rem);
   aspect-ratio: 1;
 }
 
@@ -162,15 +167,29 @@
 }
 
 @media (width < 64rem) {
-  .glass { min-height: 9rem; }
   .data { width: min(94%, 15rem); }
-  .rose { width: 9rem; }
+  .rose { width: clamp(6rem, 20svh, 9rem); }
 }
 
 @media (width >= 64rem) {
-  .pane { border-radius: 50% 50% 0 0 / 6rem 6rem 0 0; }
   .tall { border-radius: 50% 50% 0 0 / 36% 36% 0 0; }
   .wellness { width: min(80%, 17rem); }
+}
+
+@media (width >= 35rem) and (height <= 30rem) {
+  .pane {
+    flex-direction: row;
+    align-items: center;
+    border-radius: 2rem 2rem 0 0;
+  }
+
+  .glass {
+    flex: 0 0 24%;
+  }
+
+  .pane h3 {
+    font-size: 1.65rem;
+  }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

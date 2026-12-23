@@ -24,7 +24,7 @@ export function Program() {
     <div>
       <Divider shape="ola" className="text-plomo" />
       <section id="programa" aria-labelledby="programa-title" className="bg-plomo text-luz">
-        <div className="mx-auto grid max-w-[1440px] gap-14 px-4 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-[1440px] gap-14 section-space lg:grid-cols-12">
           <SectionHeading
             id="programa-title"
             title="Dos fases, un proyecto."
@@ -60,7 +60,7 @@ export function Program() {
     <div>
       <Divider shape="ola" className="text-plomo" />
       <section id="programa" aria-labelledby="programa-title" className="bg-plomo text-luz">
-        <div className="mx-auto grid max-w-[1440px] gap-14 px-4 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-[1440px] gap-14 section-space lg:grid-cols-12">
           <SectionHeading
             id="programa-title"
             title="El programa está en preparación."

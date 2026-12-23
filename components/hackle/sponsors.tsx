@@ -65,7 +65,7 @@ export function Sponsors() {
     <section
       id="patrocinadores"
       aria-labelledby="sponsors-title"
-      className="mx-auto max-w-[1440px] scroll-mt-[-7.2rem] border-t border-luz/10 px-4 py-24 md:px-8 md:py-32"
+      className="mx-auto max-w-[1440px] scroll-mt-[-7.2rem] border-t border-luz/10 section-space"
     >
       <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <SectionHeading

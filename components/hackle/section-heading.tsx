@@ -13,7 +13,7 @@ export function SectionHeading({ title, intro, className, id }: Props) {
     <Reveal className={cn('flex flex-col gap-5', className)}>
       <h2
         id={id}
-        className="reveal-up font-display text-4xl font-extrabold leading-[0.95] tracking-tight text-balance md:text-6xl lg:text-7xl"
+        className="reveal-up font-display text-section font-extrabold leading-[1.02] tracking-tight text-balance"
         style={{ ['--d' as string]: 1 }}
       >
         {title}

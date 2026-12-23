@@ -1,7 +1,7 @@
 .rosette {
   position: relative;
   container-type: inline-size;
-  width: min(100%, 46rem);
+  width: min(92%, 42.5rem, max(18rem, 100svh - 5rem));
   aspect-ratio: 1;
   margin-inline: auto;
 }

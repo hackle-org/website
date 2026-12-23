@@ -16,7 +16,7 @@ export function Team() {
   if (!SHOW_TEAM) return null
 
   return (
-    <section id="equipo" aria-labelledby="equipo-title" className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-36">
+    <section id="equipo" aria-labelledby="equipo-title" className="mx-auto max-w-[1440px] section-space">
       <SectionHeading
         id="equipo-title"
         title="Pronto conocerás a quienes hacen posible HackLE."

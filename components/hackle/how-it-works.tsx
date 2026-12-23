@@ -16,7 +16,7 @@ export function HowItWorks() {
     <section
       id="funcionamiento"
       aria-labelledby="how-title"
-      className="mx-auto max-w-[1440px] border-t border-luz/10 px-4 py-24 md:px-8 md:py-32"
+      className="mx-auto max-w-[1440px] border-t border-luz/10 section-space"
     >
       <SectionHeading
         id="how-title"
@@ -27,13 +27,13 @@ export function HowItWorks() {
 
       <Reveal
         as="ol"
-        className="relative mt-16 grid gap-10 md:mt-24 md:grid-cols-5 md:gap-6 before:pointer-events-none before:absolute before:top-6 before:hidden before:h-12 before:w-full before:bg-[length:100%_100%] before:bg-no-repeat before:opacity-20 md:before:block before:bg-(image:--steps)"
+        className="relative mt-16 grid gap-10 lg:mt-24 lg:grid-cols-5 lg:gap-6 before:pointer-events-none before:absolute before:top-6 before:hidden before:h-12 before:w-full before:bg-[length:100%_100%] before:bg-no-repeat before:opacity-20 lg:before:block before:bg-(image:--steps)"
         style={{ '--steps': `url("${publicAsset('/images/ui/pasos.png')}")` } as CSSProperties}
       >
         {STEPS.map((s, i) => (
           <li
             key={s.title}
-            className="reveal-up group relative flex gap-5 md:flex-col"
+            className="reveal-up group relative flex gap-5 lg:flex-col"
             style={{ ['--d' as string]: i } as CSSProperties}
           >
             <span

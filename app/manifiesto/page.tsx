@@ -21,15 +21,15 @@ export default function ManifestoPage() {
         </div>
 
         <div className="relative mx-auto max-w-[1440px] px-4 pb-20 pt-16 md:px-8 md:pb-28 md:pt-24">
-          <div className="grid items-end gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-end gap-10 [container-type:inline-size] lg:grid-cols-12">
             <h1
               id="page-title"
-              className="font-display text-[clamp(4.5rem,14vw,12rem)] font-extrabold leading-[0.78] tracking-[-0.055em] lg:col-span-8"
+              className="font-display text-[length:min(18cqi,11rem)] lg:text-[length:12.5cqi] font-extrabold leading-[0.78] tracking-[-0.055em] lg:col-span-8"
             >
               Manifiesto<span className="text-magenta">.</span>
             </h1>
             <p className="max-w-sm text-base leading-relaxed text-luz/65 lg:col-span-4 lg:justify-self-end lg:pb-2">
-              Ideas en marcha · Hackathon · Comunidad · Futuro
+              HackLE 2027
             </p>
           </div>
         </div>

@@ -57,7 +57,7 @@ export default function SponsorshipPage() {
     <InfoPage>
       <section className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-14 md:px-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-24">
         <Reveal>
-          <h1 className="font-display text-[clamp(3.2rem,7.2vw,7.25rem)] leading-[0.94] font-extrabold tracking-[-0.05em] text-balance motion-safe:animate-in motion-safe:fade-in-50 motion-safe:slide-in-from-bottom-7 motion-safe:duration-700 motion-safe:ease-out">
+          <h1 className="font-display text-[clamp(2.5rem,7.2vw,6.5rem)] leading-[0.94] font-extrabold tracking-[-0.05em] text-balance motion-safe:animate-in motion-safe:fade-in-50 motion-safe:slide-in-from-bottom-7 motion-safe:duration-700 motion-safe:ease-out">
             Impulsa el talento de León<span className="text-magenta">.</span>
           </h1>
           <p className="reveal-up mt-7 max-w-xl text-lg leading-relaxed text-luz/80 [--d:1]">
@@ -97,10 +97,10 @@ export default function SponsorshipPage() {
 
       <section className="bg-plomo">
         <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-8 md:py-24">
-          <Reveal as="h2" className="reveal-up font-display text-4xl font-extrabold tracking-tight md:text-6xl">
+          <Reveal as="h2" className="reveal-up font-display text-subsection font-extrabold tracking-tight">
             ¿Por qué patrocinar HackLE<span className="text-cian">?</span>
           </Reveal>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 lg:grid-cols-3">
             {[
               ['Conoce a los equipos', 'Descubre cómo trabajan juntos perfiles de programación, diseño y negocio al enfrentarse a un problema.'],
               ['Explora otras soluciones', 'Comparte un desafío de tu empresa y conversa con los equipos sobre las decisiones que han tomado en sus prototipos.'],
@@ -108,7 +108,7 @@ export default function SponsorshipPage() {
             ].map(([title, text], index) => (
               <Reveal
                 key={title}
-                className="reveal-up border-t border-luz/25 pt-6 md:[--d:var(--column)]"
+                className="reveal-up border-t border-luz/25 pt-6 lg:[--d:var(--column)]"
                 style={{ '--column': index } as CSSProperties}
               >
                 <h3 className="font-display text-2xl font-bold">{title}</h3>
@@ -120,15 +120,15 @@ export default function SponsorshipPage() {
       </section>
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 md:px-8 md:py-24">
-        <Reveal as="h2" className="reveal-up font-display text-4xl font-extrabold tracking-tight md:text-6xl">
+        <Reveal as="h2" className="reveal-up font-display text-subsection font-extrabold tracking-tight">
           Formas de colaborar<span className="text-magenta">.</span>
         </Reveal>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {options.map(({ title, color, text }, index) => (
             <Reveal
               as="article"
               key={title}
-              className="reveal-up group border border-luz/20 p-6 md:[--d:var(--column)]"
+              className="reveal-up group border border-luz/20 p-6 lg:[--d:var(--column)]"
               style={{ '--column': index } as CSSProperties}
             >
               <div

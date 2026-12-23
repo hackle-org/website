@@ -92,7 +92,7 @@ export function Footer() {
         <div className="flex flex-col gap-4 border-t border-luz/15 pt-6 text-sm text-luz/60 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
             <LogoMark className="size-6" />
-            <span>Ideas en marcha · Hackathon · Comunidad · Futuro</span>
+            <span>HackLE 2027</span>
           </div>
           <nav aria-label="Contacto y redes de HackLE" className="flex items-center gap-6">
             <Link href="/#contacto" className={footerLinkClassName}>Contacto</Link>

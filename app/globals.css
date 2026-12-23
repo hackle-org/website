@@ -4,6 +4,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@utility section-space {
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  padding-block: clamp(4rem, 10vw, 9rem);
+}
+
+@utility text-section {
+  font-size: clamp(2rem, 1.25rem + 3.5vw, 4.5rem);
+}
+
+@utility text-subsection {
+  font-size: clamp(2rem, 1.25rem + 3vw, 3.75rem);
+}
+
 @theme inline {
   --font-sans: var(--font-manrope), 'Manrope', system-ui, sans-serif;
   --font-display: var(--font-bricolage), 'Bricolage Grotesque', system-ui, sans-serif;

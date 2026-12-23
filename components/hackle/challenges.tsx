@@ -115,36 +115,36 @@ const RETOS = [
 
 export function Challenges() {
   return (
-    <section id="retos" aria-labelledby="retos-title" className="bg-plomo text-luz">
-      <div className="mx-auto max-w-[1440px] px-4 py-20 md:px-8 md:py-28">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            id="retos-title"
-            title="Los retos se anunciarán más adelante."
-          />
-          <p className="max-w-lg leading-relaxed text-pretty text-luz/80 lg:max-w-xs xl:max-w-sm">
-            La información se publicará cuando esté confirmada.
-          </p>
-        </div>
+    <section
+      id="retos"
+      aria-labelledby="retos-title"
+      className="grid min-h-[calc(100dvh-4rem)] -scroll-mt-4 content-center bg-plomo py-4 text-luz"
+    >
+      <div className="mx-auto w-full max-w-[1440px] px-4 md:px-8">
+        <SectionHeading
+          id="retos-title"
+          className={styles.heading}
+          title="Los retos se anunciarán más adelante."
+        />
 
-        <div className="mt-10 grid gap-2 md:mt-14 md:grid-cols-2 md:gap-3 lg:grid-cols-12">
+        <div className="mt-[clamp(1rem,4svh,3.5rem)] grid gap-3 lg:grid-cols-12">
           {RETOS.map(({ title, question, layout, accent, motif: Motif }) => (
             <Reveal
               as="article"
               key={title}
-              className={`reveal-up @container flex flex-col gap-6 overflow-hidden bg-noche p-6 xl:p-8 ${styles.pane} ${layout}`}
+              className={`reveal-up @container flex flex-col gap-[clamp(0.75rem,2svh,1.5rem)] overflow-hidden bg-noche p-[clamp(1rem,3svh,2rem)] ${styles.pane} ${layout}`}
             >
               <div aria-hidden="true" className={styles.glass}>
                 <Motif />
               </div>
               <div>
-                <p className={`mb-4 text-xs font-bold tracking-[0.2em] uppercase ${accent}`}>
+                <p className={`mb-2 text-xs font-bold tracking-[0.2em] uppercase ${accent}`}>
                   En preparación
                 </p>
-                <h3 className="font-display text-[clamp(1.75rem,11.5cqi,2.5rem)] leading-[0.98] font-extrabold tracking-tight text-balance">
+                <h3 className="font-display text-[clamp(1.5rem,9cqi,2.5rem)] leading-[0.98] font-extrabold tracking-tight text-balance">
                   {title}
                 </h3>
-                <p className="mt-3 max-w-md leading-relaxed text-pretty text-luz/80">{question}</p>
+                <p className="mt-2 max-w-xl leading-relaxed text-pretty text-luz/80">{question}</p>
               </div>
             </Reveal>
           ))}
