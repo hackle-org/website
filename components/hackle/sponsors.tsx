@@ -121,7 +121,7 @@ export function Sponsors() {
                 rel="noopener noreferrer"
                 className={cn(
                   'relative block h-20 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cian md:h-28',
-                  round && 'mx-auto aspect-square overflow-hidden rounded-full bg-black ring-3 ring-white md:ring-4',
+                  round && 'mx-auto aspect-square overflow-hidden rounded-full bg-black',
                 )}
               >
                 <Image

@@ -28,11 +28,11 @@ function Tile({
 
 function Illustration({ src, alt, className }: { src: string; alt: string; className: string }) {
   return (
-    <div className={cn('relative overflow-hidden', className)}>
+    <Reveal className={cn('relative overflow-hidden', className)}>
       <div className="absolute -inset-3">
-        <Image src={src} alt={alt} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+        <Image src={src} alt={alt} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="image-settle object-cover" />
       </div>
-    </div>
+    </Reveal>
   )
 }
 

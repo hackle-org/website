@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: '¿Cómo puede colaborar mi empresa?',
-    a: 'Proponiendo retos, aportando mentores, patrocinando premios o apoyando a la comunidad durante el año. Escríbenos y lo hablamos.',
+    a: 'Puedes proponer un reto, ofrecer mentoría o aportar recursos. Cada reto incluye un premio que aporta la empresa que lo propone. Escríbenos y lo hablamos.',
   },
   {
     q: '¿Tienes otras dudas?',

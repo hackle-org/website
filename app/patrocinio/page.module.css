@@ -1,0 +1,14 @@
+@media (prefers-reduced-motion: no-preference) {
+  .linkArrow,
+  .downloadArrow {
+    transition: translate 180ms ease-out;
+  }
+
+  a:is(:hover, :focus-visible) .linkArrow {
+    translate: 2px -2px;
+  }
+
+  a:is(:hover, :focus-visible) .downloadArrow {
+    translate: 0 4px;
+  }
+}
