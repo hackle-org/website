@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { Icon } from './icon'
 import { cn } from '@/lib/utils'
@@ -14,7 +15,18 @@ const LINKS = [
   { href: '#faq', label: 'FAQ' },
 ]
 
-export function Nav() {
+const MANIFESTO_LINKS = [
+  { href: '#why-hackle', label: 'Por qué HackLE' },
+  { href: '#meeting-point', label: 'Punto de encuentro' },
+  { href: '#future', label: 'Más allá de un día' },
+  { href: '#who-makes-it-possible', label: 'Equipo' },
+]
+
+export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boolean; overlayClassName?: string }) {
+  const links = manifesto ? MANIFESTO_LINKS : LINKS
+  const action = manifesto ? '/#hackathon' : '#participa'
+  const label = manifesto ? 'Volver a la web' : 'Quiero participar'
+  const NavLink = manifesto ? Link : 'a'
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -34,9 +46,11 @@ export function Nav() {
 
   return (
     <header
+      data-transparent={!scrolled && !open}
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-colors duration-500',
         scrolled || open ? 'bg-noche/95 backdrop-blur-sm' : 'bg-transparent',
+        overlayClassName,
       )}
     >
       <nav
@@ -46,7 +60,12 @@ export function Nav() {
           scrolled ? 'border-b border-luz/10' : 'border-b border-transparent',
         )}
       >
-        <a href="#inicio" className="flex items-center gap-2.5" aria-label="HackLE, ir al inicio">
+        <a
+          href="#inicio"
+          className="flex items-center gap-2.5"
+          aria-label="HackLE, ir al inicio"
+          onClick={() => setOpen(false)}
+        >
           <LogoMark className="size-9" priority />
           <span className="font-display text-xl font-extrabold tracking-tight">
             Hack<span className="text-magenta">LE</span>
@@ -54,7 +73,7 @@ export function Nav() {
         </a>
 
         <ul className="hidden items-center gap-8 lg:flex">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
@@ -71,12 +90,18 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a
-            href="#participa"
-            className="hidden bg-violeta px-5 py-2.5 text-sm font-semibold text-noche transition-colors hover:bg-magenta sm:inline-flex"
+          <NavLink
+            href={action}
+            className={cn(
+              'hidden text-sm font-semibold transition-colors sm:inline-flex',
+              manifesto
+                ? 'min-h-11 items-center gap-2 text-luz hover:text-amarillo focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amarillo'
+                : 'bg-violeta px-5 py-2.5 text-noche hover:bg-magenta',
+            )}
           >
-            Quiero participar
-          </a>
+            {manifesto && <span aria-hidden="true">←</span>}
+            {label}
+          </NavLink>
           <button
             type="button"
             className="inline-flex size-10 items-center justify-center lg:hidden"
@@ -96,7 +121,7 @@ export function Nav() {
         className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-luz/10 bg-noche px-4 pb-8 pt-4 lg:hidden"
       >
         <ul className="flex flex-col">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
@@ -108,13 +133,13 @@ export function Nav() {
             </li>
           ))}
         </ul>
-        <a
-          href="#participa"
+        <NavLink
+          href={action}
           onClick={() => setOpen(false)}
           className="mt-6 inline-flex bg-magenta px-5 py-3 text-sm font-semibold text-noche"
         >
-          Quiero participar
-        </a>
+          {label}
+        </NavLink>
       </div>
     </header>
   )

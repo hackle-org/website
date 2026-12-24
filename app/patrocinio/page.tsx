@@ -54,7 +54,7 @@ export default function SponsorshipPage() {
   const available = existsSync(join(process.cwd(), 'public', DOSSIER))
 
   return (
-    <InfoPage>
+    <InfoPage backHref="/#patrocinadores">
       <section className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-14 md:px-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-24">
         <Reveal>
           <h1 className="font-display text-[clamp(2.5rem,7.2vw,6.5rem)] leading-[0.94] font-extrabold tracking-[-0.05em] text-balance motion-safe:animate-in motion-safe:fade-in-50 motion-safe:slide-in-from-bottom-7 motion-safe:duration-700 motion-safe:ease-out">

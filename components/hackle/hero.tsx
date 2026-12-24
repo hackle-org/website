@@ -1,7 +1,6 @@
 import { publicAsset } from '@/lib/public-asset'
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
-import { Icon } from './icon'
 import { cn } from '@/lib/utils'
 import { Reveal } from './reveal'
 
@@ -57,29 +56,12 @@ export function Hero() {
             </span>
             <span className="sr-only">Ideas en marcha. Construye, Aprende, Innova.</span>
           </h1>
-          <div
-            className="reveal-up flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
+          <p
+            className="reveal-up max-w-xl text-base leading-relaxed text-pretty text-luz/80 md:text-lg min-[56rem]:text-[length:clamp(1rem,2.25svh,1.125rem)] min-[56rem]:leading-snug"
             style={{ ['--d' as string]: 3 } as CSSProperties}
           >
-            <p className="max-w-sm text-base leading-relaxed text-pretty text-luz/80 md:text-lg min-[56rem]:text-[length:clamp(1rem,2.25svh,1.125rem)] min-[56rem]:leading-snug">
-              El hackathon de León. Conectamos talento, tecnología, innovación y empresas.
-            </p>
-            <div className="flex flex-wrap gap-2 min-[56rem]:shrink-0 min-[56rem]:flex-col xl:flex-row xl:shrink">
-              <a
-                href="#participa"
-                className="inline-flex items-center gap-2 bg-magenta px-5 py-3 min-[56rem]:py-[clamp(0.5rem,1.3svh,0.75rem)] text-sm font-semibold text-noche transition-colors hover:bg-violeta"
-              >
-                Quiero participar
-                <Icon name="ArrowDownRight" className="size-4" />
-              </a>
-              <a
-                href="#hackathon"
-                className="inline-flex items-center border border-luz/25 px-5 py-3 min-[56rem]:py-[clamp(0.5rem,1.3svh,0.75rem)] text-sm font-semibold transition-colors hover:border-luz hover:bg-plomo hover:text-luz"
-              >
-                Descubre HackLE
-              </a>
-            </div>
-          </div>
+            El hackathon de León. Conectamos talento, tecnología, innovación y empresas.
+          </p>
         </Reveal>
 
         {/* Cathedral */}

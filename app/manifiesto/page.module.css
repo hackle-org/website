@@ -1,0 +1,258 @@
+.overlay,
+.cover,
+.chapters {
+  --nav-height: clamp(4.5rem, 11svh, 6.5rem);
+}
+
+.overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -3rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(var(--noche), rgb(4 3 31 / 75%) 54%, transparent);
+}
+
+.overlay[data-transparent='true']::before { opacity: 1; }
+
+.overlay nav {
+  height: var(--nav-height);
+  padding-inline: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 24%);
+}
+
+.overlay > div {
+  max-height: calc(100dvh - var(--nav-height));
+}
+
+.overlay nav > a > span:last-child {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.overlay nav ul {
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.overlay nav li a {
+  color: var(--luz);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-shadow: 0 1px 5px var(--noche);
+}
+
+.overlay nav li a:hover { color: var(--amarillo); }
+
+.overlay nav > div > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.25rem 0.5rem 0.5rem;
+  color: var(--luz);
+  font-weight: 700;
+  text-underline-offset: 0.3em;
+}
+
+.overlay nav > div > a:hover { color: var(--amarillo); }
+.overlay nav > div > a:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 3px; }
+
+@media (max-width: 23rem) {
+  .overlay nav > div > a { display: none; }
+}
+
+.cover {
+  padding-block: calc(var(--nav-height) + clamp(3rem, 8svh, 7rem)) clamp(2rem, 6svh, 5rem);
+  background:
+    radial-gradient(ellipse at 85% 0%, rgb(63 53 187 / 30%), transparent 68%),
+    radial-gradient(ellipse at 15% 0%, rgb(182 22 107 / 18%), transparent 70%);
+}
+
+.overlay nav,
+.masthead,
+.chapters {
+  width: min(100% - clamp(2rem, 9vw, 10rem), 82rem);
+  margin-inline: auto;
+}
+
+.masthead {
+  container-type: inline-size;
+}
+
+.masthead p {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-shadow: 0 1px 6px var(--noche);
+}
+
+.masthead h1 {
+  font-size: min(19cqi, 14rem, 27svh);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.chapter {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: calc(100dvh - var(--nav-height));
+  /* Compensa el scroll-padding global al navegar a cada apartado. */
+  scroll-margin-top: calc(var(--nav-height) - 5rem);
+  gap: clamp(1rem, 3svh, 1.75rem);
+  padding-block: clamp(1rem, 3svh, 3rem);
+}
+
+.chapter:nth-of-type(1) { --spill: #ad125f; }
+.chapter:nth-of-type(2) { --spill: #1267a7; }
+.chapter:nth-of-type(3) { --spill: #397755; }
+.chapter:nth-of-type(4) { --spill: #a64b13; }
+
+.scene {
+  position: absolute;
+  inset: -4% calc(50% - 50vw);
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  container-type: size;
+  mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
+}
+
+.scene canvas {
+  position: absolute;
+  width: max(72vw, 108cqh);
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0;
+  top: 50%;
+  translate: 0 -50%;
+  mask-image: linear-gradient(90deg, black, transparent 68vw);
+}
+
+.scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at right bottom, var(--spill), transparent 49%);
+  opacity: 0.22;
+}
+
+
+.scene canvas[data-ready] { opacity: 0.83; }
+
+.chapter h2 {
+  text-shadow: 0 2px 18px var(--noche), 0 0 50px var(--noche);
+  font-size: clamp(2.1rem, 4.2vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.chapter h2 span {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 3px var(--noche), 0 1px 6px var(--noche), 0 0 12px var(--noche);
+}
+
+.copy {
+  display: grid;
+  gap: min(1em, 1.8svh);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.65;
+  color: rgb(248 244 255 / 82%);
+  text-wrap: pretty;
+}
+
+
+@media (width < 56rem) {
+  .scene canvas {
+    width: max(100vw, 65cqh);
+    top: 0;
+    translate: 0;
+    mask-image: linear-gradient(black, transparent 60cqh);
+  }
+  .scene canvas[data-ready] { opacity: 0.54; }
+}
+
+@media (min-width: 56rem) {
+  .chapter {
+    grid-template-columns: 0.9fr 1.1fr;
+    column-gap: 7%;
+    align-items: center;
+  }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes accent {
+  from { opacity: 0; transform: translateX(-0.75rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes highlight {
+  from { color: var(--luz); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chapter { view-timeline-name: --chapter; }
+    .scene canvas {
+      animation: light linear both;
+      animation-timeline: --chapter;
+    }
+  }
+
+  .overlay::before { transition: opacity 450ms ease; }
+  .overlay nav { animation: fade 550ms ease-out; }
+  .overlay nav > div > a span { transition: translate 220ms ease; }
+  .overlay nav > div > a:is(:hover, :focus-visible) span { translate: -0.25rem; }
+  .overlay > div:not([hidden]) li { animation: enter 350ms ease-out backwards; }
+  .overlay > div li:nth-child(2) { animation-delay: 50ms; }
+  .overlay > div li:nth-child(3) { animation-delay: 100ms; }
+  .overlay > div li:nth-child(4) { animation-delay: 150ms; }
+
+  .scene canvas { transition: opacity 450ms ease; }
+  .masthead p { animation: enter 700ms ease-out backwards; }
+  .masthead h1 { animation: enter 900ms 120ms ease-out backwards; }
+  .masthead h1 span { animation: highlight 450ms 650ms backwards; }
+  .chapter:global(.is-visible) h2 span { animation: accent 600ms ease-out; }
+  .closing:global(.is-visible) span { animation: highlight 550ms 350ms backwards; }
+  .closing:global(.is-visible) span:last-child { animation-delay: 700ms; }
+}
+
+@keyframes light {
+  from { transform: translateY(-4%) scale(1.09); }
+  to { transform: translateY(4%) scale(1.09); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .copy p {
+    transition: opacity 600ms ease-out, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 90ms;
+  }
+
+  .chapter:not(:global(.is-visible)) .copy p:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  .copy p:nth-child(2) { transition-delay: 170ms; }
+  .copy p:nth-child(3) { transition-delay: 250ms; }
+  .copy p:nth-child(4) { transition-delay: 330ms; }
+  .copy p:focus-within { transition: none; }
+}
