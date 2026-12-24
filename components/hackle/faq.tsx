@@ -1,3 +1,4 @@
+import { ContactEmail } from './contact-email'
 import { Icon } from './icon'
 import { SectionHeading } from './section-heading'
 
@@ -40,7 +41,7 @@ const FAQS = [
   },
   {
     q: '¿Tienes otras dudas?',
-    a: 'Escríbenos por LinkedIn y te ayudaremos. Publicaremos el correo electrónico de contacto próximamente.',
+    a: <>Escríbenos a <ContactEmail /> o por LinkedIn y te ayudaremos.</>,
   },
 ]
 

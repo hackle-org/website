@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Manrope } from 'next/font/google'
 import { publicAsset } from '@/lib/public-asset'
@@ -49,10 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${bricolage.variable} ${manrope.variable} bg-background`}>
-      <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_BASE_PATH === undefined && <Analytics />}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   )
 }

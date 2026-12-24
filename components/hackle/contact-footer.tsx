@@ -1,3 +1,4 @@
+import { ContactEmail } from './contact-email'
 import { publicAsset } from '@/lib/public-asset'
 import { Icon } from './icon'
 import Image from 'next/image'
@@ -31,7 +32,7 @@ export function Contact() {
               </a>
               <p className="flex items-center gap-2.5 text-sm text-luz/70">
                 <Icon name="Mail" className="size-4 shrink-0" />
-                Correo electrónico · Próximamente
+                <ContactEmail />
               </p>
             </div>
           </div>
@@ -72,8 +73,8 @@ const footerLinkClassName =
 export function Footer() {
   return (
     <footer className="bg-plomo text-luz">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-14 px-4 pb-10 pt-20 md:px-8">
-        <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto max-w-[1440px] px-4 pb-5 pt-20 md:px-8">
+        <div className="mb-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <p className="font-display text-[clamp(4rem,14vw,12rem)] font-extrabold leading-[0.8] tracking-[-0.045em]">
             Hack<span className="text-amarillo">LE</span>
           </p>
@@ -94,7 +95,7 @@ export function Footer() {
             <LogoMark className="size-6" />
             <span>HackLE 2027</span>
           </div>
-          <nav aria-label="Contacto y redes de HackLE" className="flex items-center gap-6">
+          <nav aria-label="Contacto y redes de HackLE" className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <Link href="/#contacto" className={footerLinkClassName}>Contacto</Link>
             <a
               href="https://www.linkedin.com/company/hackleon/home"
@@ -117,6 +118,12 @@ export function Footer() {
           </nav>
           <span>{'Hecho en León, España.'}</span>
         </div>
+        <nav aria-label="Información legal" className="mt-5 flex flex-wrap gap-x-6 border-t border-luz/20 pt-3 font-display text-base font-extrabold">
+          <Link href="/aviso-legal" className={footerLinkClassName}>Aviso legal</Link>
+          <Link href="/condiciones-de-uso" className={footerLinkClassName}>Condiciones de uso</Link>
+          <Link href="/politica-de-privacidad" className={footerLinkClassName}>Política de privacidad</Link>
+          <Link href="/informacion-sobre-cookies" className={footerLinkClassName}>Información sobre cookies</Link>
+        </nav>
       </div>
     </footer>
   )

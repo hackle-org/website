@@ -43,7 +43,7 @@ export function NextEdition() {
             className="reveal-up group inline-flex w-fit items-center gap-2 text-base font-semibold text-magenta"
             style={{ ['--d' as string]: 3 } as CSSProperties}
           >
-            <span className="border-b-2 border-current pb-0.5">Avísame cuando abra la inscripción</span>
+            <span className="border-b-2 border-current pb-0.5">Pregúntanos por la inscripción</span>
             <Icon name="ArrowUpRight" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </Reveal>
