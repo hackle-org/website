@@ -32,6 +32,8 @@ for (const [code, locale] of Object.entries({ es: 'es', en: 'en', ll: 'ast' })) 
         for (const count of [1, 2]) {
           assert.match(t(key, { name: 'Example', current: 1, count }), /Example/)
         }
+      } else if (key === 'marca.downloadLogo') {
+        assert.match(t(key, { color: 'Magenta' }), /Magenta/)
       } else {
         t.rich(key, handlers)
       }
