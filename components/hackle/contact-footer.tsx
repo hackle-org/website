@@ -114,7 +114,8 @@ export function Footer() {
           </nav>
           <span>{'Hecho en León, España.'}</span>
         </div>
-        <nav aria-label="Información legal" className="mt-3 flex flex-wrap gap-x-4 border-t border-luz/20 pt-1 font-display text-sm font-extrabold">
+        <nav aria-label="Marca e información legal" className="mt-3 flex flex-wrap gap-x-4 border-t border-luz/20 pt-1 font-display text-sm font-extrabold">
+          <Link href="/marca" className={footerLinkClassName}>Marca</Link>
           <Link href="/aviso-legal" className={footerLinkClassName}>Aviso legal</Link>
           <Link href="/condiciones-de-uso" className={footerLinkClassName}>Condiciones de uso</Link>
           <Link href="/politica-de-privacidad" className={footerLinkClassName}>Política de privacidad</Link>
