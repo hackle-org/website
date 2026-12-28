@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import type { CSSProperties } from 'react'
 import { Icon } from './icon'
@@ -42,13 +43,13 @@ export function Participants() {
               </li>
             ))}
           </Reveal>
-          <a
-            href="#contacto"
+          <Link
+            href="/inscripciones"
             className="group inline-flex w-fit items-center gap-2 bg-violeta px-6 py-3.5 text-sm font-semibold text-noche transition-colors hover:bg-magenta"
           >
             {t('participate')}
             <Icon name="ArrowUpRight" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
+          </Link>
         </div>
 
         <Reveal as="ul" className="grid grid-cols-2 gap-x-4 gap-y-10 self-center sm:grid-cols-3 lg:col-span-5 lg:col-start-8">
