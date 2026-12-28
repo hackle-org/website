@@ -1,3 +1,6 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import { Divider } from './divider'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
@@ -56,6 +59,7 @@ export function Program() {
 */
 
 export function Program() {
+  const t = useTranslations('program')
   return (
     <div>
       <Divider shape="ola" className="text-plomo" />
@@ -63,14 +67,14 @@ export function Program() {
         <div className="mx-auto grid max-w-[1440px] gap-14 section-space lg:grid-cols-12">
           <SectionHeading
             id="programa-title"
-            title="El programa está en preparación."
-            intro="Compartiremos el formato, los horarios y las actividades cuando estén definidos."
+            title={t('heading')}
+            intro={t('intro')}
             className="lg:col-span-5"
           />
 
           <Reveal className="flex flex-col justify-end lg:col-span-6 lg:col-start-7">
             <p className="reveal-up border-y border-luz/20 py-7 font-display text-2xl font-bold tracking-tight text-luz/70 md:text-4xl">
-              Próximamente
+              {t('soon')}
             </p>
           </Reveal>
         </div>

@@ -1,17 +1,20 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import { publicAsset } from '@/lib/public-asset'
 import type { CSSProperties } from 'react'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
-const STEPS = [
-  { title: 'Inscríbete', text: 'Individualmente o con tu equipo. Solo necesitas ganas de construir.', color: 'bg-magenta' },
-  { title: 'Forma equipo', text: 'Conoce a personas con perfiles complementarios al tuyo.', color: 'bg-amarillo' },
-  { title: 'Elige un reto', text: 'Escoge el desafío que más te motive entre las categorías.', color: 'bg-cian' },
-  { title: 'Construye', text: 'Desarrolla tu prototipo acompañado por mentores y expertos.', color: 'bg-lima' },
-  { title: 'Presenta', text: 'Comparte tu solución ante el jurado y la comunidad.', color: 'bg-violeta' },
-]
-
 export function HowItWorks() {
+  const t = useTranslations('howItWorks')
+  const STEPS = [
+    { title: t('register'), text: t('registrationDetails'), color: 'bg-magenta' },
+    { title: t('team'), text: t('teamDetails'), color: 'bg-amarillo' },
+    { title: t('challenge'), text: t('challengeDetails'), color: 'bg-cian' },
+    { title: t('build'), text: t('buildDetails'), color: 'bg-lima' },
+    { title: t('present'), text: t('presentationDetails'), color: 'bg-violeta' },
+  ]
   return (
     <section
       id="funcionamiento"
@@ -20,8 +23,8 @@ export function HowItWorks() {
     >
       <SectionHeading
         id="how-title"
-        title="Cinco pasos, de la idea a la demo."
-        intro="Un formato pensado para que cualquier persona pueda participar, aprender y llevarse algo construido."
+        title={t('heading')}
+        intro={t('intro')}
 
       />
 

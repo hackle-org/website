@@ -1,3 +1,6 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 import styles from './challenges.module.css'
@@ -103,17 +106,17 @@ const RETOS_ANTERIORES = [
 ))}
 */
 
-const RETOS = [
-  {
-    title: 'Retos por anunciar',
-    question: 'Compartiremos más información cuando la convocatoria esté definida.',
-    layout: 'lg:col-span-12',
-    accent: 'text-cian',
-    motif: Rose,
-  },
-]
-
 export function Challenges() {
+  const t = useTranslations('challenges')
+  const RETOS = [
+    {
+      title: t('pending'),
+      question: t('announcement'),
+      layout: 'lg:col-span-12',
+      accent: 'text-cian',
+      motif: Rose,
+    },
+  ]
   return (
     <section
       id="retos"
@@ -124,7 +127,7 @@ export function Challenges() {
         <SectionHeading
           id="retos-title"
           className={styles.heading}
-          title="Los retos se anunciarán más adelante."
+          title={t('heading')}
         />
 
         <div className="mt-[clamp(1rem,4svh,3.5rem)] grid gap-3 lg:grid-cols-12">
@@ -139,7 +142,7 @@ export function Challenges() {
               </div>
               <div>
                 <p className={`mb-2 text-xs font-bold tracking-[0.2em] uppercase ${accent}`}>
-                  En preparación
+                  {t('status')}
                 </p>
                 <h3 className="font-display text-[clamp(1.5rem,9cqi,2.5rem)] leading-[0.98] font-extrabold tracking-tight text-balance">
                   {title}

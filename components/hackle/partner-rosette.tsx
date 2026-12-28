@@ -1,3 +1,6 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
 import { TEAM_HREF } from './community'
@@ -40,9 +43,10 @@ function Logo({ partner }: { partner: Partner }) {
 }
 
 function InnerRing({ partners }: { partners: Partner[] }) {
+  const t = useTranslations('partnerRosette')
   const count = partners.length === 0 ? 5 : Math.max(2, partners.length)
   return (
-    <div className={glass.inner} role="group" aria-label="Aportaciones de mayor volumen, anillo interior">
+    <div className={glass.inner} role="group" aria-label={t('innerRing')}>
       {Array.from({ length: count }, (_, i) => {
         const partner = partners[i]
         const style = paneStyle(i, count, partner?.color ?? RESERVED_COLORS[i % RESERVED_COLORS.length])
@@ -78,9 +82,10 @@ function InnerRing({ partners }: { partners: Partner[] }) {
 }
 
 function OuterRing({ partners }: { partners: Partner[] }) {
+  const t = useTranslations('partnerRosette')
   const count = Math.max(OUTER_PANES, partners.length)
   return (
-    <div role="group" aria-label="Aportaciones de menor volumen, anillo exterior">
+    <div role="group" aria-label={t('outerRing')}>
       {Array.from({ length: count }, (_, i) => {
         const partner = partners[i]
         const style = paneStyle(i, count, partner?.color ?? RESERVED_COLORS[i % RESERVED_COLORS.length])
@@ -109,14 +114,15 @@ function OuterRing({ partners }: { partners: Partner[] }) {
 }
 
 export function PartnerRosette({ partners }: { partners: Partner[] }) {
+  const t = useTranslations('partnerRosette')
   return (
     <div
       className={glass.rosette}
       role="group"
-      aria-label="Rosetón de patrocinadores de HackLE"
+      aria-label={t('sponsors')}
     >
       <div className={glass.window}>
-        <Link href={TEAM_HREF} aria-label="Ver equipo organizador de HackLE" className={glass.center}>
+        <Link prefetch={false} href={TEAM_HREF} aria-label={t('team')} className={glass.center}>
           <Image src={publicAsset('/images/hackle-logo.png')} alt="" fill unoptimized draggable={false} />
         </Link>
         <InnerRing partners={partners.filter((partner) => partner.contributionTier === 'inner')} />

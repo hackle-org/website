@@ -1,8 +1,10 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 export function CopyEmailButton({ email }: { email: string }) {
+  const t = useTranslations('copyEmailButton')
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   async function copyEmail() {
@@ -34,8 +36,8 @@ export function CopyEmailButton({ email }: { email: string }) {
     <button
       type="button"
       onClick={copyEmail}
-      aria-label={status === 'copied' ? 'Correo copiado' : status === 'failed' ? 'No se pudo copiar el correo' : 'Copiar correo'}
-      title={status === 'copied' ? 'Correo copiado' : status === 'failed' ? 'No se pudo copiar el correo' : 'Copiar correo'}
+      aria-label={status === 'copied' ? t('copied') : status === 'failed' ? t('failed') : t('copy')}
+      title={status === 'copied' ? t('copied') : status === 'failed' ? t('failed') : t('copy')}
       className="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-luz/70 transition-colors hover:bg-luz/10 hover:text-amarillo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarillo"
     >
       {status === 'copied' ? (
@@ -48,7 +50,7 @@ export function CopyEmailButton({ email }: { email: string }) {
           <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
         </svg>
       )}
-      <span className="sr-only" aria-live="polite">{status === 'copied' ? 'Correo copiado al portapapeles' : status === 'failed' ? 'No se pudo copiar el correo' : ''}</span>
+      <span className="sr-only" aria-live="polite">{status === 'copied' ? t('confirmation') : status === 'failed' ? t('failed') : ''}</span>
     </button>
   )
 }

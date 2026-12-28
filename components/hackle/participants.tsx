@@ -1,32 +1,34 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import type { CSSProperties } from 'react'
 import { Icon } from './icon'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
-const PROFILES = [
-  { name: 'Desarrollo', shape: 'rounded-full', color: 'bg-violeta' },
-  { name: 'Diseño', shape: 'rounded-t-full', color: 'bg-magenta' },
-  { name: 'Negocio', shape: 'rounded-none', color: 'bg-amarillo' },
-  { name: 'Datos y ciencia', shape: 'rounded-b-full', color: 'bg-lima' },
-  { name: 'Estudiantes', shape: 'rounded-full', color: 'bg-cian' },
-  { name: 'Mentes curiosas', shape: 'rounded-tl-full', color: 'bg-plomo' },
-]
-
-const NOTES = [
-  'No necesitas venir con equipo: te ayudamos a formarlo.',
-  'No hace falta ser experto: hay retos para todos los niveles.',
-  'Las condiciones de participación se publicarán con la convocatoria.',
-]
-
 export function Participants() {
+  const t = useTranslations('participants')
+  const NOTES = [
+    t('teams'),
+    t('experience'),
+    t('conditions'),
+  ]
+  const PROFILES = [
+    { name: t('development'), shape: 'rounded-full', color: 'bg-violeta' },
+    { name: t('design'), shape: 'rounded-t-full', color: 'bg-magenta' },
+    { name: t('business'), shape: 'rounded-none', color: 'bg-amarillo' },
+    { name: t('science'), shape: 'rounded-b-full', color: 'bg-lima' },
+    { name: t('students'), shape: 'rounded-full', color: 'bg-cian' },
+    { name: t('curious'), shape: 'rounded-tl-full', color: 'bg-plomo' },
+  ]
   return (
     <section id="participa" aria-labelledby="participa-title" className="mx-auto max-w-[1440px] section-space">
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="flex flex-col gap-10 lg:col-span-6">
           <SectionHeading
             id="participa-title"
-            title="Si tienes ganas de construir, tienes sitio."
-            intro="HackLE reúne perfiles muy distintos. Cuanto más variada es la vidriera, más luz deja pasar."
+            title={t('heading')}
+            intro={t('intro')}
           />
           <Reveal as="ul" className="flex flex-col">
             {NOTES.map((n, i) => (
@@ -44,7 +46,7 @@ export function Participants() {
             href="#contacto"
             className="group inline-flex w-fit items-center gap-2 bg-violeta px-6 py-3.5 text-sm font-semibold text-noche transition-colors hover:bg-magenta"
           >
-            Quiero participar
+            {t('participate')}
             <Icon name="ArrowUpRight" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>

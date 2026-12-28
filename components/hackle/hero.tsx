@@ -1,3 +1,6 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import { publicAsset } from '@/lib/public-asset'
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
@@ -36,6 +39,7 @@ function Illustration({ src, alt, className }: { src: string; alt: string; class
 }
 
 export function Hero() {
+  const t = useTranslations('hero')
   return (
     <section
       id="inicio"
@@ -46,21 +50,19 @@ export function Hero() {
         {/* Title */}
         <Reveal className="col-span-2 flex flex-col justify-between gap-8 px-2 py-6 md:px-4 min-[56rem]:col-span-7 min-[56rem]:row-span-3 min-[56rem]:gap-[clamp(0.375rem,2svh,1.25rem)] min-[56rem]:py-[clamp(0rem,5svh_-_1.75rem,1rem)]">
           <div className="reveal-up flex flex-wrap items-center gap-x-[clamp(0.5rem,2vw,1.5rem)] gap-y-2 text-xs font-semibold uppercase tracking-[0.22em] text-luz/70">
-            <span>León · España</span>
+            <span>{t('location')}</span>
             <span aria-hidden="true" className="h-px w-10 max-sm:hidden bg-plomo/30" />
-            <span>1ª Edición · 2027</span>
+            <span>{t('edition')}</span>
           </div>
           <h1 id="hero-title" className="[container-type:inline-size] font-display font-extrabold leading-[0.78] tracking-[-0.045em]">
-            <span className="mask-circle block text-[length:min(26cqi,12.5rem)] min-[56rem]:text-[length:min(26cqi,12.5rem,max(4rem,35svh_-_6rem))]" style={{ ['--d' as string]: 1 } as CSSProperties}>
-              Hack<span className="text-magenta">LE</span>
-            </span>
-            <span className="sr-only">Ideas en marcha. Construye, Aprende, Innova.</span>
+            <span className="mask-circle block text-[length:min(26cqi,12.5rem)] min-[56rem]:text-[length:min(26cqi,12.5rem,max(4rem,35svh_-_6rem))]" style={{ ['--d' as string]: 1 } as CSSProperties}>{t.rich('wordmark', { span0: chunks => <span className="text-magenta">{chunks}</span> })}</span>
+            <span className="sr-only">{t('accessibleSlogan')}</span>
           </h1>
           <p
             className="reveal-up max-w-xl text-base leading-relaxed text-pretty text-luz/80 md:text-lg min-[56rem]:text-[length:clamp(1rem,2.25svh,1.125rem)] min-[56rem]:leading-snug"
             style={{ ['--d' as string]: 3 } as CSSProperties}
           >
-            El hackathon de León. Conectamos talento, tecnología, innovación y empresas.
+            {t('description')}
           </p>
         </Reveal>
 
@@ -68,7 +70,7 @@ export function Hero() {
         <Illustration
           className="col-span-2 aspect-[4/3] bg-cian min-[56rem]:col-span-5 min-[56rem]:col-start-8 min-[56rem]:row-span-4 min-[56rem]:row-start-1 min-[56rem]:aspect-auto"
           src={publicAsset('/images/vidriera-natural/catedral.png')}
-          alt="Fachada de la Catedral de León con su rosetón"
+          alt={t('cathedralAlt')}
         />
 
         {/* Ideas en marcha */}
@@ -79,11 +81,7 @@ export function Hero() {
               <span className="size-3 rounded-full bg-violeta" />
               <span className="h-3 w-6 rounded-t-full bg-noche" />
             </span>
-            <p className="font-display text-[clamp(1.5rem,6.6vw,4.5rem)] font-extrabold leading-[0.88] tracking-tight text-noche min-[56rem]:text-[length:min(4.4vw,10svh,4rem)]">
-              Ideas
-              <br />
-              en marcha
-            </p>
+            <p className="font-display text-[clamp(1.5rem,6.6vw,4.5rem)] font-extrabold leading-[0.88] tracking-tight text-noche min-[56rem]:text-[length:min(4.4vw,10svh,4rem)]">{t.rich('slogan', { br0: () => <br /> })}</p>
           </div>
         </Tile>
 
@@ -93,7 +91,7 @@ export function Hero() {
             <div className="spin-slow relative aspect-square h-full max-h-full max-w-full">
               <Image
                 src={publicAsset('/images/hackle-logo.png')}
-                alt="Logotipo de HackLE: un rosetón de vidriera de colores"
+                alt={t('logoAlt')}
                 fill
                 priority
                 sizes="(min-width: 896px) 25vw, 50vw"
@@ -107,24 +105,24 @@ export function Hero() {
         <Illustration
           className="col-span-1 aspect-[3/4] bg-violeta min-[56rem]:col-span-2 min-[56rem]:col-start-8 min-[56rem]:row-span-2 min-[56rem]:row-start-5 min-[56rem]:aspect-auto"
           src={publicAsset('/images/vidriera-natural/botines.png')}
-          alt="Casa Botines de Gaudí en León"
+          alt={t('botinesAlt')}
         />
 
         {/* Mountains */}
         <Illustration
           className="col-span-1 aspect-[3/4] bg-cian min-[56rem]:col-span-3 min-[56rem]:col-start-10 min-[56rem]:row-span-2 min-[56rem]:row-start-5 min-[56rem]:aspect-auto"
           src={publicAsset('/images/vidriera-natural/montanas.png')}
-          alt="Montañas de la provincia de León"
+          alt={t('mountainsAlt')}
         />
 
         {/* Tagline */}
         <Tile className="col-span-2 bg-plomo [container-type:inline-size] min-[56rem]:col-span-4 min-[56rem]:col-start-1 min-[56rem]:row-start-6" delay={5}>
-          <p className="flex h-full items-center gap-x-[0.4em] whitespace-nowrap px-[5%] py-5 min-[56rem]:py-0 font-display text-[length:min(5.8cqi,1.875rem)] font-bold tracking-tight text-luz">
-            <span>Aprende</span>
+          <p className="flex h-full items-center gap-x-[0.4em] whitespace-nowrap px-[5%] py-5 min-[56rem]:py-0 font-display text-[length:min(5.4cqi,1.875rem)] font-bold tracking-tight text-luz">
+            <span>{t('learn')}</span>
             <span aria-hidden="true" className="size-[0.3em] shrink-0 rounded-full bg-amarillo" />
-            <span>Construye</span>
+            <span>{t('build')}</span>
             <span aria-hidden="true" className="size-[0.3em] shrink-0 rounded-full bg-cian" />
-            <span>Innova</span>
+            <span>{t('innovate')}</span>
           </p>
         </Tile>
       </div>

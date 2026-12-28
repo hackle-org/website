@@ -1,31 +1,32 @@
 'use client'
 
+import { LanguageSwitcher } from './language-switcher'
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { Icon } from './icon'
 import { cn } from '@/lib/utils'
 import { LogoMark } from './logo-mark'
 
-const LINKS = [
-  { href: '#hackathon', label: 'Hackathon' },
-  { href: '#edicion', label: 'Edición' },
-  { href: '#retos', label: 'Retos' },
-  { href: '#programa', label: 'Programa' },
-  { href: '#patrocinadores', label: 'Patrocinadores' },
-  { href: '#faq', label: 'FAQ' },
-]
-
-const MANIFESTO_LINKS = [
-  { href: '#why-hackle', label: 'Por qué HackLE' },
-  { href: '#meeting-point', label: 'Punto de encuentro' },
-  { href: '#future', label: 'Más allá de un día' },
-  { href: '#who-makes-it-possible', label: 'Equipo' },
-]
-
 export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boolean; overlayClassName?: string }) {
+  const t = useTranslations('nav')
+  const MANIFESTO_LINKS = [
+    { href: '#why-hackle', label: t('why') },
+    { href: '#meeting-point', label: t('meetingPoint') },
+    { href: '#future', label: t('future') },
+    { href: '#who-makes-it-possible', label: t('team') },
+  ]
+  const LINKS = [
+    { href: '#hackathon', label: t('hackathon') },
+    { href: '#edicion', label: t('edition') },
+    { href: '#retos', label: t('challenges') },
+    { href: '#programa', label: t('programme') },
+    { href: '#patrocinadores', label: t('sponsors') },
+    { href: '#faq', label: t('faq') },
+  ]
   const links = manifesto ? MANIFESTO_LINKS : LINKS
   const action = manifesto ? '/#hackathon' : '#participa'
-  const label = manifesto ? 'Volver a la web' : 'Quiero participar'
+  const label = manifesto ? t('back') : t('participate')
   const NavLink = manifesto ? Link : 'a'
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -54,7 +55,7 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
       )}
     >
       <nav
-        aria-label="Principal"
+        aria-label={t('main')}
         className={cn(
           'mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 transition-[border-color] duration-500 md:px-8',
           scrolled ? 'border-b border-luz/10' : 'border-b border-transparent',
@@ -63,16 +64,14 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
         <a
           href="#inicio"
           className="flex items-center gap-2.5"
-          aria-label="HackLE, ir al inicio"
+          aria-label={t('home')}
           onClick={() => setOpen(false)}
         >
           <LogoMark className="size-9" priority />
-          <span className="font-display text-xl font-extrabold tracking-tight">
-            Hack<span className="text-magenta">LE</span>
-          </span>
+          <span className="font-display text-xl font-extrabold tracking-tight">{t.rich('wordmark', { span0: chunks => <span className="text-magenta">{chunks}</span> })}</span>
         </a>
 
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-4 xl:gap-8 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a
@@ -90,6 +89,7 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
         </ul>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <NavLink
             href={action}
             className={cn(
@@ -107,7 +107,7 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
             className="inline-flex size-10 items-center justify-center lg:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
-            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={open ? t('closeMenu') : t('openMenu')}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <Icon name="X" className="size-5" /> : <Icon name="Menu" className="size-5" />}
