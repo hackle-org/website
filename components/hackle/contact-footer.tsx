@@ -4,7 +4,6 @@ import { Icon } from './icon'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Divider } from './divider'
-import { LogoMark } from './logo-mark'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
@@ -20,20 +19,21 @@ export function Contact() {
               title={<>Hablemos<span className="text-magenta">.</span></>}
               intro="¿Tienes dudas sobre la inscripción? ¿Quieres proponer un reto o colaborar con HackLE? Cuéntanos qué tienes en mente."
             />
-            <div className="flex flex-col items-start gap-5">
+            <div className="flex flex-col items-start gap-3">
+              <p className="flex items-center gap-2.5 text-sm text-luz/70">
+                <Icon name="Mail" className="size-4 shrink-0" />
+                <ContactEmail copyable />
+              </p>
               <a
                 href="https://www.linkedin.com/company/hackleon/home"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-magenta px-5 py-4 text-sm font-bold text-noche transition-colors hover:bg-amarillo focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amarillo md:px-6 md:text-base"
+                className="inline-flex items-center gap-2.5 text-sm text-luz/70 underline underline-offset-4 transition-colors hover:text-amarillo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarillo"
               >
-                Escríbenos por LinkedIn
-                <Icon name="ArrowUpRight" className="size-5" />
+                <Icon name="LinkedIn" className="size-4 shrink-0" />
+                linkedin.com/company/hackleon
+                <Icon name="ArrowUpRight" className="size-3.5 shrink-0" />
               </a>
-              <p className="flex items-center gap-2.5 text-sm text-luz/70">
-                <Icon name="Mail" className="size-4 shrink-0" />
-                <ContactEmail />
-              </p>
             </div>
           </div>
           <Reveal
@@ -73,13 +73,13 @@ const footerLinkClassName =
 export function Footer() {
   return (
     <footer className="bg-plomo text-luz">
-      <div className="mx-auto max-w-[1440px] px-4 pb-5 pt-20 md:px-8">
-        <div className="mb-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-          <p className="font-display text-[clamp(4rem,14vw,12rem)] font-extrabold leading-[0.8] tracking-[-0.045em]">
+      <div className="mx-auto max-w-[1440px] px-4 pb-5 pt-12 md:px-8">
+        <div className="mb-8 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+          <p className="font-display text-[clamp(3.5rem,10vw,10rem)] font-extrabold leading-[0.8] tracking-[-0.045em]">
             Hack<span className="text-amarillo">LE</span>
           </p>
           <nav aria-label="Pie de página">
-            <ul className="grid grid-cols-2 gap-x-10 gap-y-3 text-sm font-medium text-luz/75">
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-xs font-medium text-luz/75">
               {FOOTER_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="transition-colors hover:text-amarillo">
@@ -90,13 +90,9 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <div className="flex flex-col gap-4 border-t border-luz/15 pt-6 text-sm text-luz/60 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <LogoMark className="size-6" />
-            <span>HackLE 2027</span>
-          </div>
-          <nav aria-label="Contacto y redes de HackLE" className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <Link href="/#contacto" className={footerLinkClassName}>Contacto</Link>
+        <div className="flex flex-col gap-4 border-t border-luz/15 pt-3 text-sm text-luz/60 md:flex-row md:items-center md:justify-between">
+          <p>© 2027 HackLE. Todos los derechos reservados.</p>
+          <nav aria-label="Redes sociales de HackLE" className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
               href="https://www.linkedin.com/company/hackleon/home"
               target="_blank"
@@ -118,7 +114,7 @@ export function Footer() {
           </nav>
           <span>{'Hecho en León, España.'}</span>
         </div>
-        <nav aria-label="Información legal" className="mt-5 flex flex-wrap gap-x-6 border-t border-luz/20 pt-3 font-display text-base font-extrabold">
+        <nav aria-label="Información legal" className="mt-3 flex flex-wrap gap-x-4 border-t border-luz/20 pt-1 font-display text-sm font-extrabold">
           <Link href="/aviso-legal" className={footerLinkClassName}>Aviso legal</Link>
           <Link href="/condiciones-de-uso" className={footerLinkClassName}>Condiciones de uso</Link>
           <Link href="/politica-de-privacidad" className={footerLinkClassName}>Política de privacidad</Link>
