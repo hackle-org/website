@@ -357,7 +357,20 @@
   "language": {
     "select": "Idioma"
   },
+  "registration": {
+    "heading": "¿Cómo quieres participar?",
+    "participant": "Hacker",
+    "project": "Forma equipo y crea un proyecto para resolver uno de los retos.",
+    "volunteer": "Voluntariado",
+    "help": "Ayuda a recibir a los equipos y a organizar las actividades.",
+    "soon": "Inscripciones próximamente",
+    "close": "Cerrar"
+  },
   "metadata": {
+    "inscripciones": {
+      "title": "Inscripciones | HackLE",
+      "description": "¿Cómo quieres participar? Hacker · Voluntariado. Inscripciones próximamente."
+    },
     "home": {
       "title": "HackLE — Ideas en marcha · Hackathon y comunidad tecnológica de León",
       "description": "HackLE es el hackathon y la comunidad tecnológica de León, España. Conectamos talento, tecnología, innovación y empresas. Hackathon · Comunidad · Futuro."

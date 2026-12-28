@@ -25,9 +25,8 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
     { href: '#faq', label: t('faq') },
   ]
   const links = manifesto ? MANIFESTO_LINKS : LINKS
-  const action = manifesto ? '/#hackathon' : '#participa'
+  const action = manifesto ? '/#hackathon' : '/inscripciones'
   const label = manifesto ? t('back') : t('participate')
-  const NavLink = manifesto ? Link : 'a'
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -90,7 +89,7 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          <NavLink
+          <Link
             href={action}
             className={cn(
               'hidden text-sm font-semibold transition-colors sm:inline-flex',
@@ -101,7 +100,7 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
           >
             {manifesto && <span aria-hidden="true">←</span>}
             {label}
-          </NavLink>
+          </Link>
           <button
             type="button"
             className="inline-flex size-10 items-center justify-center lg:hidden"
@@ -133,13 +132,13 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
             </li>
           ))}
         </ul>
-        <NavLink
+        <Link
           href={action}
           onClick={() => setOpen(false)}
           className="mt-6 inline-flex bg-magenta px-5 py-3 text-sm font-semibold text-noche"
         >
           {label}
-        </NavLink>
+        </Link>
       </div>
     </header>
   )

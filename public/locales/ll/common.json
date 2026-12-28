@@ -357,7 +357,20 @@
   "language": {
     "select": "Llingua"
   },
+  "registration": {
+    "heading": "¿Cómo quies participar?",
+    "participant": "Hacker",
+    "project": "Forma equipu y crea un proyectu pa resolver ún de los retos.",
+    "volunteer": "Voluntariáu",
+    "help": "Ayuda a recibir a los equipos y a organizar las actividaes.",
+    "soon": "Inscripciones aína",
+    "close": "Zarrar"
+  },
   "metadata": {
+    "inscripciones": {
+      "title": "Inscripciones | HackLE",
+      "description": "¿Cómo quies participar? Hacker · Voluntariáu. Inscripciones aína."
+    },
     "home": {
       "title": "HackLE — Ideas en marcha · Hackathon y comunidá tecnolóxica de Llión",
       "description": "HackLE ye’l hackathon y la comunidá tecnolóxica de Llión, España. Xuntamos talentu, tecnoloxía, innovación y empresas."
