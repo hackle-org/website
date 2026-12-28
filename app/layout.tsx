@@ -1,3 +1,5 @@
+import { LanguageProvider } from '@/components/hackle/language-switcher'
+import common from '@/public/locales/es/common.json'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Manrope } from 'next/font/google'
 import { publicAsset } from '@/lib/public-asset'
@@ -16,9 +18,7 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'HackLE — Ideas en marcha · Hackathon y comunidad tecnológica de León',
-  description:
-    'HackLE es el hackathon y la comunidad tecnológica de León, España. Conectamos talento, tecnología, innovación y empresas. Hackathon · Comunidad · Futuro.',
+  ...common.metadata['home'],
   generator: 'v0.app',
   keywords: ['HackLE', 'hackathon', 'León', 'comunidad tecnológica', 'innovación', 'España'],
   openGraph: {
@@ -48,7 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${bricolage.variable} ${manrope.variable} bg-background`}>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased"><LanguageProvider>{children}</LanguageProvider></body>
     </html>
   )
 }

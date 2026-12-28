@@ -1,16 +1,19 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import type { CSSProperties } from 'react'
 import { Icon } from './icon'
 import { EditionCarousel } from './edition-carousel'
 import { Reveal } from './reveal'
 
-const DETAILS = [
-  { label: 'Fecha', value: '2027' },
-  { label: 'Sede', value: 'EIIIA · Campus de Vegazana' },
-  { label: 'Plazas', value: 'Por confirmar' },
-  { label: 'Inscripción', value: 'Próximamente' },
-]
-
 export function NextEdition() {
+  const t = useTranslations('nextEdition')
+  const DETAILS = [
+    { label: t('date'), value: '2027' },
+    { label: t('venue'), value: t('campus') },
+    { label: t('places'), value: t('pending') },
+    { label: t('registration'), value: t('soon') },
+  ]
   return (
     <section
       id="edicion"
@@ -28,7 +31,7 @@ export function NextEdition() {
             className="reveal-up font-display text-subsection font-extrabold leading-[1.02] tracking-tight text-balance lg:text-[length:clamp(2rem,min(4.1vw,7svh),3.75rem)]"
             style={{ ['--d' as string]: 1 } as CSSProperties}
           >
-            La próxima edición se está construyendo, pieza a pieza.
+            {t('heading')}
           </h2>
           <dl className="reveal-up flex flex-col" style={{ ['--d' as string]: 2 } as CSSProperties}>
             {DETAILS.map((d) => (
@@ -43,7 +46,7 @@ export function NextEdition() {
             className="reveal-up group inline-flex w-fit items-center gap-2 text-base font-semibold text-magenta"
             style={{ ['--d' as string]: 3 } as CSSProperties}
           >
-            <span className="border-b-2 border-current pb-0.5">Pregúntanos por la inscripción</span>
+            <span className="border-b-2 border-current pb-0.5">{t('enquire')}</span>
             <Icon name="ArrowUpRight" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </Reveal>

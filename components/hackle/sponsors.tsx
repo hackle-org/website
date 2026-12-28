@@ -1,3 +1,6 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { TEAM_HREF } from './community'
 import Image from 'next/image'
@@ -61,6 +64,7 @@ function PartnerNames({ partners }: { partners: Partner[] }) {
 }
 
 export function Sponsors() {
+  const t = useTranslations('sponsors')
   return (
     <section
       id="patrocinadores"
@@ -70,14 +74,14 @@ export function Sponsors() {
       <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <SectionHeading
           id="sponsors-title"
-          title="Construyamos León juntos."
+          title={t('heading')}
           className="max-w-3xl"
         />
         <Link
           href="/patrocinio"
           className="group inline-flex w-fit shrink-0 items-center gap-2 border border-luz px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-plomo hover:text-luz"
         >
-          Quiero colaborar
+          {t('collaborate')}
           <Icon name="ArrowUpRight" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       </div>
@@ -87,20 +91,20 @@ export function Sponsors() {
 
         <div className="mx-auto w-full max-w-xl divide-y divide-luz/15">
           <section id="organizadores" aria-labelledby="organizers-title" className="py-5">
-            <h3 id="organizers-title" className="font-display text-2xl font-bold tracking-tight">Organizadores</h3>
-            <Link href={TEAM_HREF} className="mt-2 inline-flex items-center gap-2 text-sm text-luz/80 underline-offset-4 hover:text-luz hover:underline">
-              Equipo HackLE <Icon name="ArrowUpRight" className="size-3.5" />
+            <h3 id="organizers-title" className="font-display text-2xl font-bold tracking-tight">{t('organisers')}</h3>
+            <Link prefetch={false} href={TEAM_HREF} className="mt-2 inline-flex items-center gap-2 text-sm text-luz/80 underline-offset-4 hover:text-luz hover:underline">
+              {t('team')} <Icon name="ArrowUpRight" className="size-3.5" />
             </Link>
           </section>
           <section aria-labelledby="sponsors-ring-title" className="py-5">
-            <h3 id="sponsors-ring-title" className="font-display text-2xl font-bold tracking-tight">Patrocinadores</h3>
+            <h3 id="sponsors-ring-title" className="font-display text-2xl font-bold tracking-tight">{t('sponsors')}</h3>
             {SPONSORS.length > 0 ? (
               <PartnerNames partners={SPONSORS} />
             ) : (
               <>
-                <p className="mt-2 text-sm text-luz/65">Por anunciar.</p>
-                <Link href="/patrocinio" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-lima underline-offset-4 hover:underline">
-                  Patrocina HackLE <Icon name="ArrowUpRight" className="size-3.5" />
+                <p className="mt-2 text-sm text-luz/65">{t('pending')}</p>
+                <Link prefetch={false} href="/patrocinio" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-lima underline-offset-4 hover:underline">
+                  {t('sponsor')} <Icon name="ArrowUpRight" className="size-3.5" />
                 </Link>
               </>
             )}
@@ -110,7 +114,7 @@ export function Sponsors() {
 
       <section id="colaboradores" aria-labelledby="collaborators-title" className="mt-12 border-t border-luz/15 pt-10 md:mt-16">
         <h3 id="collaborators-title" className="text-center text-sm font-bold uppercase tracking-[0.18em]">
-          Colabora
+          {t('partners')}
         </h3>
         <ul className="mt-8 grid grid-cols-2 items-center justify-items-center gap-8 md:grid-cols-5" role="list">
           {COLLABORATORS.map(({ name, href, logo, whiteLettering, round }) => (

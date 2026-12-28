@@ -1,3 +1,6 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import { ContactEmail } from './contact-email'
 import { publicAsset } from '@/lib/public-asset'
 import { Icon } from './icon'
@@ -8,6 +11,7 @@ import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
 export function Contact() {
+  const t = useTranslations('contactFooter')
   return (
     <div>
       <Divider shape="semicirculos" className="text-plomo" />
@@ -16,8 +20,8 @@ export function Contact() {
           <div className="flex flex-col items-start gap-8">
             <SectionHeading
               id="contacto-title"
-              title={<>Hablemos<span className="text-magenta">.</span></>}
-              intro="¿Tienes dudas sobre la inscripción? ¿Quieres proponer un reto o colaborar con HackLE? Cuéntanos qué tienes en mente."
+              title={<>{t('heading')}<span className="text-magenta">.</span></>}
+              intro={t('intro')}
             />
             <div className="flex flex-col items-start gap-3">
               <p className="flex items-center gap-2.5 text-sm text-luz/70">
@@ -31,14 +35,14 @@ export function Contact() {
                 className="inline-flex items-center gap-2.5 text-sm text-luz/70 underline underline-offset-4 transition-colors hover:text-amarillo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarillo"
               >
                 <Icon name="LinkedIn" className="size-4 shrink-0" />
-                linkedin.com/company/hackleon
+                {t('profile')}
                 <Icon name="ArrowUpRight" className="size-3.5 shrink-0" />
               </a>
             </div>
           </div>
           <Reveal
             role="img"
-            aria-label="Vidriera de las montañas leonesas"
+            aria-label={t('mountainsAlt')}
             className="reveal-up @container flex aspect-video items-end justify-between"
           >
             {/* Los tres arcos comparten el mismo encuadre para mantener el horizonte. */}
@@ -56,33 +60,31 @@ export function Contact() {
   )
 }
 
-const FOOTER_LINKS = [
-  { href: '/#hackathon', label: 'Hackathon' },
-  { href: '/#retos', label: 'Retos' },
-  { href: '/#programa', label: 'Programa' },
-  { href: '/#patrocinadores', label: 'Patrocinadores' },
-  { href: '/#colaboradores', label: 'Colaboradores' },
-  { href: '/#organizadores', label: 'Organizadores' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/manifiesto', label: 'Manifiesto' },
-]
-
 const footerLinkClassName =
   'inline-flex min-h-11 items-center gap-2 text-luz transition-colors hover:text-amarillo focus-visible:outline-2 focus-visible:outline-amarillo'
 
 export function Footer() {
+  const t = useTranslations('contactFooter')
+  const FOOTER_LINKS = [
+    { href: '/#hackathon', label: t('hackathon') },
+    { href: '/#retos', label: t('challenges') },
+    { href: '/#programa', label: t('programme') },
+    { href: '/#patrocinadores', label: t('sponsors') },
+    { href: '/#colaboradores', label: t('partners') },
+    { href: '/#organizadores', label: t('organisers') },
+    { href: '/#faq', label: t('faq') },
+    { href: '/manifiesto', label: t('manifesto') },
+  ]
   return (
     <footer className="bg-plomo text-luz">
       <div className="mx-auto max-w-[1440px] px-4 pb-5 pt-12 md:px-8">
         <div className="mb-8 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-          <p className="font-display text-[clamp(3.5rem,10vw,10rem)] font-extrabold leading-[0.8] tracking-[-0.045em]">
-            Hack<span className="text-amarillo">LE</span>
-          </p>
-          <nav aria-label="Pie de página">
+          <p className="font-display text-[clamp(3.5rem,10vw,10rem)] font-extrabold leading-[0.8] tracking-[-0.045em]">{t.rich('wordmark', { span0: chunks => <span className="text-amarillo">{chunks}</span> })}</p>
+          <nav aria-label={t('footerNav')}>
             <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-xs font-medium text-luz/75">
               {FOOTER_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="transition-colors hover:text-amarillo">
+                  <Link prefetch={false} href={l.href} className="transition-colors hover:text-amarillo">
                     {l.label}
                   </Link>
                 </li>
@@ -91,13 +93,13 @@ export function Footer() {
           </nav>
         </div>
         <div className="flex flex-col gap-4 border-t border-luz/15 pt-3 text-sm text-luz/60 md:flex-row md:items-center md:justify-between">
-          <p>© 2027 HackLE. Todos los derechos reservados.</p>
-          <nav aria-label="Redes sociales de HackLE" className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <p>{t('copyright')}</p>
+          <nav aria-label={t('socialNav')} className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
               href="https://www.linkedin.com/company/hackleon/home"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn de HackLE"
+              aria-label={t('linkedin')}
               className={footerLinkClassName}
             >
               <Icon name="LinkedIn" className="size-5" />
@@ -106,20 +108,20 @@ export function Footer() {
               href="https://github.com/HackLE-org"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub de HackLE"
+              aria-label={t('github')}
               className={footerLinkClassName}
             >
               <Icon name="GitHub" className="size-5" />
             </a>
           </nav>
-          <span>{'Hecho en León, España.'}</span>
+          <span>{t('origin')}</span>
         </div>
-        <nav aria-label="Marca e información legal" className="mt-3 flex flex-wrap gap-x-4 border-t border-luz/20 pt-1 font-display text-sm font-extrabold">
-          <Link href="/marca" className={footerLinkClassName}>Marca</Link>
-          <Link href="/aviso-legal" className={footerLinkClassName}>Aviso legal</Link>
-          <Link href="/condiciones-de-uso" className={footerLinkClassName}>Condiciones de uso</Link>
-          <Link href="/politica-de-privacidad" className={footerLinkClassName}>Política de privacidad</Link>
-          <Link href="/informacion-sobre-cookies" className={footerLinkClassName}>Información sobre cookies</Link>
+        <nav aria-label={t('legalNav')} className="mt-3 flex flex-wrap gap-x-4 border-t border-luz/20 pt-1 font-display text-sm font-extrabold">
+          <Link prefetch={false} href="/marca" className={footerLinkClassName}>{t('brand')}</Link>
+          <Link prefetch={false} href="/aviso-legal" className={footerLinkClassName}>{t('legal')}</Link>
+          <Link prefetch={false} href="/condiciones-de-uso" className={footerLinkClassName}>{t('terms')}</Link>
+          <Link prefetch={false} href="/politica-de-privacidad" className={footerLinkClassName}>{t('privacy')}</Link>
+          <Link prefetch={false} href="/informacion-sobre-cookies" className={footerLinkClassName}>{t('cookies')}</Link>
         </nav>
       </div>
     </footer>

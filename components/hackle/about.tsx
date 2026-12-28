@@ -1,3 +1,6 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import { publicAsset } from '@/lib/public-asset'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -6,6 +9,7 @@ import { Divider } from './divider'
 import { Reveal } from './reveal'
 
 export function About() {
+  const t = useTranslations('about')
   return (
     <section id="hackathon" aria-labelledby="about-title" className="bg-noche text-luz">
       <div className="mx-auto grid max-w-[1320px] items-center gap-y-10 px-[clamp(1rem,3vw,2rem)] py-[clamp(3rem,6vw,6rem)] lg:grid-cols-[48%_1fr] lg:gap-x-[3%]">
@@ -13,7 +17,7 @@ export function About() {
           <figure className="reveal-up relative mx-auto max-w-[29rem]">
             <Image
               src={publicAsset('/images/leon-map.webp')}
-              alt="Plano de León con la sede de HackLE señalada en la EIIIA de la Universidad de León, Campus de Vegazana"
+              alt={t('mapAlt')}
               width={1230}
               height={1500}
               sizes="(min-width: 1024px) 464px, min(94vw, 384px)"
@@ -22,73 +26,41 @@ export function About() {
             <svg aria-hidden="true" viewBox="0 0 820 1000" className="absolute inset-0 w-full font-display">
               <path d="M558 293L636 215H786" fill="none" stroke="var(--noche)" strokeWidth="9" />
               <path d="M558 293L636 215H786" fill="none" stroke="currentColor" strokeWidth="3" />
-              <text x="711" y="200" textAnchor="middle" fontSize="34" letterSpacing="3" fontWeight="800" fill="currentColor">EIIIA</text>
+              <text x="711" y="200" textAnchor="middle" fontSize="34" letterSpacing="3" fontWeight="800" fill="currentColor">{t('venue')}</text>
               <circle cx="558" cy="293" r="17" className="fill-noche stroke-luz" strokeWidth="4" />
               <circle cx="558" cy="293" r="8" className="fill-amarillo" />
             </svg>
             <figcaption className="absolute bottom-1 left-0 text-[11px] text-luz/70">
               <a href="https://www.openstreetmap.org/copyright" className="underline underline-offset-4 hover:text-cian">
-                © OpenStreetMap contributors
+                {t('attribution')}
               </a>
             </figcaption>
           </figure>
         </Reveal>
 
         <Reveal className="mx-auto w-full max-w-xl lg:max-w-none">
-          <h2 id="about-title" className="reveal-up mt-0 font-display text-[clamp(2rem,5.1vw,4.25rem)] font-extrabold leading-none tracking-tight">
-            ¿Qué es Hack<span className="text-amarillo">LE</span>?
-          </h2>
+          <h2 id="about-title" className="reveal-up mt-0 font-display text-[clamp(2rem,5.1vw,4.25rem)] font-extrabold leading-none tracking-tight">{t.rich('heading', { span0: chunks => <span className="text-amarillo">{chunks}</span> })}</h2>
           <p className="reveal-up mt-7 text-lg leading-relaxed text-pretty md:text-xl">
-            HackLE es un hackathon de código abierto organizado por dos estudiantes. Forma equipo con
-            personas de distintas disciplinas o trae tu equipo. Juntos elegiréis un reto y
-            convertiréis vuestra idea en un prototipo.
+            {t('description')}
           </p>
           <p className="reveal-up mt-5 leading-relaxed text-pretty text-luz/75 md:text-lg">
-            ¿Es tu primer hackathon? Los mentores os ayudarán a dar los primeros pasos,
-            probar ideas y preparar la demo de vuestro proyecto.
+            {t('beginners')}
           </p>
           <div className="reveal-up mt-9 flex flex-wrap items-center gap-x-8 gap-y-5 text-sm font-bold">
             <a
               href="#participa"
               className="inline-flex items-center gap-4 bg-amarillo px-6 py-3 text-noche transition-colors hover:bg-luz focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amarillo"
-            >
-              Participa <span aria-hidden="true" className="text-lg">↘</span>
-            </a>
+            >{t.rich('participate', { span0: chunks => <span aria-hidden="true" className="text-lg">{chunks}</span> })}</a>
             <Link
               href="/manifiesto"
               className="border-b border-cian py-2 transition-colors hover:text-cian focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cian"
-            >
-              Leer el manifiesto <span aria-hidden="true" className="ml-2">→</span>
-            </Link>
+            >{t.rich('manifesto', { span0: chunks => <span aria-hidden="true" className="ml-2">{chunks}</span> })}</Link>
           </div>
         </Reveal>
       </div>
     </section>
   )
 }
-
-const PILLARS = [
-  {
-    title: 'Misión',
-    shape: 'arch',
-    text: 'Impulsar el talento tecnológico de León creando espacios donde aprender, colaborar y transformar ideas en soluciones con impacto.',
-  },
-  {
-    title: 'Visión',
-    shape: 'half',
-    text: 'Que León sea un punto de encuentro reconocido para la innovación, donde el talento local crezca sin tener que marcharse.',
-  },
-  {
-    title: 'Objetivos',
-    shape: 'circle',
-    list: [
-      'Conectar talento, empresas e instituciones.',
-      'Fomentar proyectos con impacto en el territorio.',
-      'Acompañar a las ideas más allá del evento.',
-      'Construir una comunidad abierta y diversa.',
-    ],
-  },
-] as const
 
 function PillarGlyph({ shape }: { shape: 'circle' | 'arch' | 'half' }) {
   if (shape === 'circle') return <span aria-hidden="true" className="block size-10 rounded-full bg-amarillo" />
@@ -97,6 +69,29 @@ function PillarGlyph({ shape }: { shape: 'circle' | 'arch' | 'half' }) {
 }
 
 export function Mission() {
+  const t = useTranslations('about')
+  const PILLARS = [
+    {
+      title: t('mission'),
+      shape: 'arch',
+      text: t('missionText'),
+    },
+    {
+      title: t('vision'),
+      shape: 'half',
+      text: t('visionText'),
+    },
+    {
+      title: t('goals'),
+      shape: 'circle',
+      list: [
+        t('connect'),
+        t('impact'),
+        t('support'),
+        t('community'),
+      ],
+    },
+  ] as const
   return (
     <div className="relative">
       <Divider shape="arcos" className="text-plomo" />
@@ -124,10 +119,10 @@ export function Mission() {
               className="reveal-up font-display text-[clamp(2rem,5.1vw,4.25rem)] font-extrabold leading-[1.02] tracking-tight text-balance"
               style={{ ['--d' as string]: 1 } as CSSProperties}
             >
-              La luz entra por muchos fragmentos.
+              {t('light')}
             </h2>
             <p className="reveal-up max-w-xl text-base leading-relaxed text-luz/80 md:text-lg" style={{ ['--d' as string]: 2 } as CSSProperties}>
-              Como en una vidriera, cada persona aporta un color distinto. HackLE es la estructura que los une.
+              {t('metaphor')}
             </p>
           </Reveal>
 
