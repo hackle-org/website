@@ -1,4 +1,5 @@
 import { LanguageProvider } from '@/components/hackle/language-switcher'
+import { PageTransition } from '@/components/hackle/page-transition'
 import common from '@/public/locales/es/common.json'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Manrope } from 'next/font/google'
@@ -17,21 +18,29 @@ const manrope = Manrope({
   display: 'swap',
 })
 
+const home = common.metadata.home
+const siteOrigin = process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://hackle-org.github.io'
+const socialImage = new URL(publicAsset('/hackle-social-2027.jpg'), siteOrigin)
+const socialImageAlt = 'HackLE 2027, primera edición del hackathon de León, con el rosetón de HackLE.'
+
 export const metadata: Metadata = {
-  ...common.metadata['home'],
+  ...home,
   generator: 'v0.app',
   keywords: ['HackLE', 'hackathon', 'León', 'comunidad tecnológica', 'innovación', 'España'],
   openGraph: {
-    title: 'HackLE — Ideas en marcha',
-    description: 'Hackathon · Comunidad · Futuro. El hackathon de León.',
+    ...home,
+    siteName: 'HackLE',
     locale: 'es_ES',
     type: 'website',
+    images: [{ url: socialImage, width: 1200, height: 630, type: 'image/jpeg', alt: socialImageAlt }],
+  },
+  twitter: {
+    ...home,
+    card: 'summary_large_image',
+    images: [{ url: socialImage, alt: socialImageAlt }],
   },
   icons: {
-    icon: [
-      { url: publicAsset('/icon-light-32x32.png'), media: '(prefers-color-scheme: light)' },
-      { url: publicAsset('/icon-dark-32x32.png'), media: '(prefers-color-scheme: dark)' },
-    ],
+    icon: { url: publicAsset('/hackle-icon.png'), type: 'image/png', sizes: '98x98' },
     apple: publicAsset('/apple-icon.png'),
   },
 }
@@ -48,7 +57,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${bricolage.variable} ${manrope.variable} bg-background`}>
-      <body className="antialiased"><LanguageProvider>{children}</LanguageProvider></body>
+      <body className="antialiased">
+        <LanguageProvider>{children}</LanguageProvider>
+        <PageTransition />
+      </body>
     </html>
   )
 }

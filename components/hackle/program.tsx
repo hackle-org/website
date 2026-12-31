@@ -67,15 +67,34 @@ export function Program() {
         <div className="mx-auto grid max-w-[1440px] gap-14 section-space lg:grid-cols-12">
           <SectionHeading
             id="programa-title"
-            title={t('heading')}
+            title={
+              <span className="whitespace-nowrap text-[length:min(11cqi,1em)]">
+                {t('heading')}<code dir="ltr" className="font-mono text-amarillo">.soon()</code>
+              </span>
+            }
             intro={t('intro')}
-            className="lg:col-span-5"
+            className="@container self-center lg:col-span-5"
           />
 
-          <Reveal className="flex flex-col justify-end lg:col-span-6 lg:col-start-7">
-            <p className="reveal-up border-y border-luz/20 py-7 font-display text-2xl font-bold tracking-tight text-luz/70 md:text-4xl">
-              {t('soon')}
-            </p>
+          <Reveal aria-hidden="true" className="self-center lg:col-span-6 lg:col-start-7">
+            <svg viewBox="0 0 540 216" className="mask-circle mx-auto w-full max-w-xl">
+              <path className="fill-cian" d="M0 208V88a76 76 0 0 1 152 0v120Z" />
+              <path className="fill-noche" d="M38 208V88a38 38 0 0 1 76 0v120Z" />
+              <circle cx="76" cy="90" r="23" className="fill-lima" />
+              <g transform="translate(270 108)">
+                <circle r="106" className="fill-amarillo" />
+                <g className="stroke-noche" strokeLinecap="round">
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <path key={i} transform={`rotate(${i * 30})`} d="M0 -88V-78" strokeWidth="5" />
+                  ))}
+                  <path d="M-39 -24 0 0 45 -45" fill="none" strokeWidth="11" strokeLinejoin="round" />
+                </g>
+                <circle r="10" className="fill-magenta" />
+              </g>
+              <path className="fill-violeta" d="M388 8h152v96H388z" />
+              <path className="fill-noche" d="M388 8h152l-76 96Z" />
+              <path className="fill-magenta" d="M388 116h152l-76 92Z" />
+            </svg>
           </Reveal>
         </div>
       </section>

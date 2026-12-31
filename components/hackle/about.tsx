@@ -11,7 +11,7 @@ import { Reveal } from './reveal'
 export function About() {
   const t = useTranslations('about')
   return (
-    <section id="hackathon" aria-labelledby="about-title" className="bg-noche text-luz">
+    <section id="hackathon" aria-labelledby="about-title" className="-scroll-mt-4 bg-noche text-luz">
       <div className="mx-auto grid max-w-[1320px] items-center gap-y-10 px-[clamp(1rem,3vw,2rem)] py-[clamp(3rem,6vw,6rem)] lg:grid-cols-[48%_1fr] lg:gap-x-[3%]">
         <Reveal className="order-last mx-auto w-full max-w-sm lg:order-first lg:max-w-none">
           <figure className="reveal-up relative mx-auto max-w-[29rem]">

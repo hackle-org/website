@@ -1,10 +1,10 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { ContactEmail } from './contact-email'
-import { publicAsset } from '@/lib/public-asset'
+import { email } from './contact-email'
+import { CopyEmailButton } from './copy-email-button'
 import { Icon } from './icon'
-import Image from 'next/image'
+import { ResponsiveArtwork } from './responsive-artwork'
 import Link from 'next/link'
 import { Divider } from './divider'
 import { Reveal } from './reveal'
@@ -12,31 +12,35 @@ import { SectionHeading } from './section-heading'
 
 export function Contact() {
   const t = useTranslations('contactFooter')
+  const copyLabel = useTranslations('patrocinio')('contact', { email })
   return (
     <div>
       <Divider shape="semicirculos" className="text-plomo" />
-      <section id="contacto" aria-labelledby="contacto-title" className="bg-plomo text-luz">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-12 border-b border-luz/15 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-2 lg:gap-16">
+      <section aria-labelledby="contacto-title" className="relative bg-plomo text-luz">
+        {/* El ancla termina en la línea y ocupa la altura útil tras el scroll-padding. */}
+        <span
+          id="contacto"
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 h-[calc(100dvh_-_var(--anchor-offset))] w-px"
+        />
+        <div id="contacto-panel" className="mx-auto grid max-w-[1440px] items-center gap-12 border-b border-luz/15 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col items-start gap-8">
             <SectionHeading
               id="contacto-title"
               title={<>{t('heading')}<span className="text-magenta">.</span></>}
               intro={t('intro')}
             />
-            <div className="flex flex-col items-start gap-3">
-              <p className="flex items-center gap-2.5 text-sm text-luz/70">
-                <Icon name="Mail" className="size-4 shrink-0" />
-                <ContactEmail copyable />
-              </p>
+            <div className="flex w-full max-w-[21rem] flex-col gap-3">
+              <CopyEmailButton email={email} label={copyLabel} accent="cian" />
               <a
                 href="https://www.linkedin.com/company/hackleon/home"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 text-sm text-luz/70 underline underline-offset-4 transition-colors hover:text-amarillo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarillo"
+                className="flex min-h-16 items-center gap-3 rounded-full bg-cian px-5 py-3 font-display text-sm font-extrabold text-noche transition-colors hover:bg-amarillo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarillo"
               >
-                <Icon name="LinkedIn" className="size-4 shrink-0" />
-                {t('profile')}
-                <Icon name="ArrowUpRight" className="size-3.5 shrink-0" />
+                <Icon name="LinkedIn" className="size-5 shrink-0" />
+                {t('linkedin')}
+                <Icon name="ArrowUpRight" className="ml-auto size-6 shrink-0" />
               </a>
             </div>
           </div>
@@ -49,7 +53,15 @@ export function Contact() {
             {['left-0', 'left-1/2 -translate-x-1/2', 'right-0'].map((position) => (
               <div key={position} className="relative h-4/5 w-[32%] overflow-hidden rounded-t-full even:h-full">
                 <div className={`absolute bottom-0 aspect-video w-[100cqi] ${position}`}>
-                  <Image src={publicAsset('/images/vidriera-natural/montanas.png')} alt="" fill className="object-cover" />
+                  <ResponsiveArtwork
+                    path="/images/vidriera-natural/montanas"
+                    widths={[480, 960]}
+                    originalWidth={1672}
+                    sizes="(min-width: 1024px) min(50vw, 656px), calc(100vw - 32px)"
+                    alt=""
+                    fill
+                    className="object-cover"
+                  />
                 </div>
               </div>
             ))}

@@ -3,6 +3,9 @@
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
+import { Download } from 'lucide-react'
+import { email } from '@/components/hackle/contact-email'
+import { CopyEmailButton } from '@/components/hackle/copy-email-button'
 import { Icon } from '@/components/hackle/icon'
 import { InfoPage } from '@/components/hackle/info-page'
 import { Reveal } from '@/components/hackle/reveal'
@@ -10,22 +13,6 @@ import { publicAsset } from '@/lib/public-asset'
 import styles from './page.module.css'
 
 const DOSSIER = 'dossier-patrocinio.pdf'
-
-function ContactLink() {
-  const t = useTranslations('patrocinio')
-  return (
-    <a
-      href="https://www.linkedin.com/company/hackleon/home"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex w-fit items-center gap-3 bg-lima px-5 py-4 text-sm font-bold text-noche transition-colors hover:bg-amarillo focus-visible:bg-amarillo"
-    >
-      <Icon name="LinkedIn" className="size-5" />
-      {t('contact')}
-      <Icon name="ArrowUpRight" className={`size-4 ${styles.linkArrow}`} />
-    </a>
-  )
-}
 
 export default function SponsorshipPage({ available }: { available: boolean }) {
   const t = useTranslations('patrocinio')
@@ -51,7 +38,7 @@ export default function SponsorshipPage({ available }: { available: boolean }) {
   ]
 
   return (
-    <InfoPage backHref="/#patrocinadores">
+    <InfoPage>
       <section className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-14 md:px-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-24">
         <Reveal>
           <h1 className="font-display text-[clamp(2.5rem,7.2vw,6.5rem)] leading-[0.94] font-extrabold tracking-[-0.05em] text-balance motion-safe:animate-in motion-safe:fade-in-50 motion-safe:slide-in-from-bottom-7 motion-safe:duration-700 motion-safe:ease-out">{t.rich('heading', { span0: chunks => <span className="text-magenta">{chunks}</span> })}</h1>
@@ -59,15 +46,18 @@ export default function SponsorshipPage({ available }: { available: boolean }) {
             {t('intro')}
           </p>
           <div className="reveal-up mt-8 flex flex-wrap items-center gap-5 [--d:2]">
-            <ContactLink />
+            <CopyEmailButton email={email} label={t('contact', { email })} />
             {available ? (
               <a
                 href={publicAsset(`/${DOSSIER}`)}
                 download="HackLE-dossier-patrocinio.pdf"
-                className="inline-flex items-center gap-3 border border-luz px-5 py-4 text-sm font-bold transition-colors hover:bg-plomo focus-visible:bg-plomo"
+                className="flex min-h-16 w-full max-w-[17rem] items-center justify-between gap-3 rounded-full bg-lima px-5 py-2 text-noche transition-colors hover:bg-amarillo focus-visible:outline-amarillo"
               >
-                {t('download')}
-                <Icon name="ArrowRight" className={`size-4 rotate-90 ${styles.downloadArrow}`} />
+                <span>
+                  <span className="block font-display text-sm font-extrabold">{t('download')}</span>
+                  <span className="block text-xs">{t('dossierDetails')}</span>
+                </span>
+                <Download aria-hidden className={`size-6 shrink-0 ${styles.downloadArrow}`} />
               </a>
             ) : (
               <p className="text-sm text-luz/70">{t('pending')}</p>
@@ -150,7 +140,7 @@ export default function SponsorshipPage({ available }: { available: boolean }) {
             <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">{t('proposal')}</h2>
             <p className="mt-3 text-luz/75">{t('invitation')}</p>
           </div>
-          <ContactLink />
+          <CopyEmailButton email={email} label={t('contact', { email })} />
         </Reveal>
       </section>
     </InfoPage>

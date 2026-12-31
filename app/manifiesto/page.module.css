@@ -1,75 +1,10 @@
-.overlay,
-.cover,
-.chapters {
-  --nav-height: clamp(4.5rem, 11svh, 6.5rem);
-}
-
-.overlay::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 -3rem;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(var(--noche), rgb(4 3 31 / 75%) 54%, transparent);
-}
-
-.overlay[data-transparent='true']::before { opacity: 1; }
-
-.overlay nav {
-  height: var(--nav-height);
-  padding-inline: 0;
-  border-bottom: 1px solid rgb(255 255 255 / 24%);
-}
-
-.overlay > div {
-  max-height: calc(100dvh - var(--nav-height));
-}
-
-.overlay nav > a > span:last-child {
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-}
-
-.overlay nav ul {
-  gap: clamp(1.5rem, 3vw, 3rem);
-}
-
-.overlay nav li a {
-  color: var(--luz);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  text-shadow: 0 1px 5px var(--noche);
-}
-
-.overlay nav li a:hover { color: var(--amarillo); }
-
-.overlay nav > div > a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.25rem 0.5rem 0.5rem;
-  color: var(--luz);
-  font-weight: 700;
-  text-underline-offset: 0.3em;
-}
-
-.overlay nav > div > a:hover { color: var(--amarillo); }
-.overlay nav > div > a:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 3px; }
-
-@media (max-width: 23rem) {
-  .overlay nav > div > a { display: none; }
-}
-
 .cover {
-  padding-block: calc(var(--nav-height) + clamp(3rem, 8svh, 7rem)) clamp(2rem, 6svh, 5rem);
+  padding-block: clamp(3rem, 8svh, 7rem) clamp(2rem, 6svh, 5rem);
   background:
     radial-gradient(ellipse at 85% 0%, rgb(63 53 187 / 30%), transparent 68%),
     radial-gradient(ellipse at 15% 0%, rgb(182 22 107 / 18%), transparent 70%);
 }
 
-.overlay nav,
 .masthead,
 .chapters {
   width: min(100% - clamp(2rem, 9vw, 10rem), 82rem);
@@ -213,14 +148,6 @@
     }
   }
 
-  .overlay::before { transition: opacity 450ms ease; }
-  .overlay nav { animation: fade 550ms ease-out; }
-  .overlay nav > div > a span { transition: translate 220ms ease; }
-  .overlay nav > div > a:is(:hover, :focus-visible) span { translate: -0.25rem; }
-  .overlay > div:not([hidden]) li { animation: enter 350ms ease-out backwards; }
-  .overlay > div li:nth-child(2) { animation-delay: 50ms; }
-  .overlay > div li:nth-child(3) { animation-delay: 100ms; }
-  .overlay > div li:nth-child(4) { animation-delay: 150ms; }
 
   .scene canvas { transition: opacity 450ms ease; }
   .masthead p { animation: enter 700ms ease-out backwards; }

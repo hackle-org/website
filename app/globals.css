@@ -94,7 +94,8 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    --anchor-offset: 5rem;
+    scroll-padding-top: var(--anchor-offset);
   }
   body {
     @apply bg-background text-foreground font-sans;
@@ -166,6 +167,22 @@
       block-size: auto;
     }
   }
+}
+
+@property --opening {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--noche);
+  mask-image: radial-gradient(circle farthest-corner at 50% 60%, transparent var(--opening), black calc(var(--opening) + 1px));
 }
 
 /* Geometric masks: ogival arch / circle wipes */

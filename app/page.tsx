@@ -15,6 +15,21 @@ import { ScrollFx } from '@/components/hackle/scroll-fx'
 export default function Page() {
   return (
     <>
+      {/* Run before the browser restores scroll or follows a stale fragment on reload. */}
+      <script dangerouslySetInnerHTML={{ __html: `
+        if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+          const previousRestoration = history.scrollRestoration;
+          history.scrollRestoration = 'manual';
+          if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+          window.addEventListener('pageshow', () => {
+            // Browsers can restore the old position just after pageshow.
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              window.scrollTo({ top: 0, behavior: 'instant' });
+              history.scrollRestoration = previousRestoration;
+            }));
+          }, { once: true });
+        }
+      ` }} />
       <ScrollFx />
       <Nav />
       <main>

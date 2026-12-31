@@ -3,7 +3,7 @@
 import { LanguageSwitcher } from './language-switcher'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Icon } from './icon'
 import { cn } from '@/lib/utils'
 import { LogoMark } from './logo-mark'
@@ -23,19 +23,72 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
     { href: '#programa', label: t('programme') },
     { href: '#patrocinadores', label: t('sponsors') },
     { href: '#faq', label: t('faq') },
+    { href: '#contacto', label: t('contact') },
   ]
   const links = manifesto ? MANIFESTO_LINKS : LINKS
   const action = manifesto ? '/#hackathon' : '/inscripciones'
   const label = manifesto ? t('back') : t('participate')
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('')
+  const progressBar = useRef<HTMLDivElement>(null)
+  const anchors = links.map(link => link.href).join(' ')
+
+  function navigateSection(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return
+    setOpen(false)
+    const { hash } = event.currentTarget
+    if (hash !== '#contacto' && hash !== '#programa') return
+    const panel = document.getElementById(hash === '#programa' ? 'programa' : 'contacto-panel')
+    if (!panel) return
+    // Keep the heading visible when the programme exceeds the available height.
+    if (hash === '#programa') {
+      const navHeight = event.currentTarget.closest('header')?.querySelector('nav')?.offsetHeight ?? 0
+      if (panel.offsetHeight > window.innerHeight - navHeight) return
+    }
+    event.preventDefault()
+    if (location.hash !== hash) history.pushState(null, '', hash)
+    panel.scrollIntoView({ block: 'end', inline: 'nearest' })
+  }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
+    const sections = anchors.split(' ').map(href => ({
+      href,
+      element: document.querySelector(href === '#contacto' ? '#contacto-panel' : href),
+    }))
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const height = window.innerHeight
+      let current = ''
+      for (const { href, element } of sections) {
+        if (!element) continue
+        const { top, bottom } = element.getBoundingClientRect()
+        // These two links align the bottom of the section with the viewport.
+        const endAligned = href === '#programa' || href === '#contacto'
+        if (top <= height * 0.35 || (endAligned && bottom <= height + 1)) current = href
+      }
+      const maxScroll = document.documentElement.scrollHeight - height
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0
+      if (progressBar.current) progressBar.current.style.transform = `scaleX(${progress})`
+      setActive(current)
+      setScrolled(window.scrollY > 24)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    const observer = new ResizeObserver(onScroll)
+    observer.observe(document.body)
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener('resize', onScroll)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [anchors])
 
   useEffect(() => {
     if (!open) return
@@ -53,6 +106,12 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
         overlayClassName,
       )}
     >
+      <div
+        ref={progressBar}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left bg-amarillo"
+        style={{ transform: 'scaleX(0)' }}
+      />
       <nav
         aria-label={t('main')}
         className={cn(
@@ -60,22 +119,24 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
           scrolled ? 'border-b border-luz/10' : 'border-b border-transparent',
         )}
       >
-        <a
-          href="#inicio"
+        <Link
+          href="/#inicio"
           className="flex items-center gap-2.5"
           aria-label={t('home')}
           onClick={() => setOpen(false)}
         >
           <LogoMark className="size-9" priority />
           <span className="font-display text-xl font-extrabold tracking-tight">{t.rich('wordmark', { span0: chunks => <span className="text-magenta">{chunks}</span> })}</span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-4 xl:gap-8 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="group relative text-sm font-medium text-luz/80 transition-colors hover:text-luz"
+                onClick={navigateSection}
+                aria-current={active === l.href ? 'location' : undefined}
+                className={cn('group relative text-sm font-medium transition-colors', active === l.href ? 'text-amarillo' : 'text-luz/80 hover:text-luz')}
               >
                 {l.label}
                 <span
@@ -124,8 +185,9 @@ export function Nav({ manifesto = false, overlayClassName }: { manifesto?: boole
             <li key={l.href}>
               <a
                 href={l.href}
-                onClick={() => setOpen(false)}
-                className="block border-b border-luz/10 py-4 font-display text-3xl font-bold"
+                onClick={navigateSection}
+                aria-current={active === l.href ? 'location' : undefined}
+                className={cn('block border-b border-luz/10 py-4 font-display text-3xl font-bold transition-colors', active === l.href && 'text-amarillo')}
               >
                 {l.label}
               </a>

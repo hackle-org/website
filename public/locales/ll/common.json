@@ -115,10 +115,11 @@
     "resources": "Apurre recursos",
     "resourcesDescription": "Puedes emprestar material, facilitar llicencias de software ou facer una aportación económica pa pagar la comida, la bebida ou outros gastos del hackathon.",
     "resourcesRequirements": "Qué material ou llicencias puedes facilitar, cuántu querrías apurrir ou qué gastos te interesa cubrir.",
-    "contact": "Escríbenos per LinkedIn",
+    "contact": "Copiar {email}",
     "heading": "Impulsa’l talentu de Llión<span0>.</span0>",
     "intro": "Na primera edición de HackLE, estudiantes y profesionales crearán prototipos na Escuela d’Inxenierías de Llión. La tua empresa puede proponer un retu y premiar al equipu ganador.",
-    "download": "Descargar dossier (PDF)",
+    "download": "Descargar dossier completu",
+    "dossierDetails": "PDF en castellanu · 3 páxinas",
     "pending": "Dossier de patrociniu · Aína",
     "venueAlt": "Escuela d’Inxenierías de Llión dibuxada cumo una vidriera",
     "campus": "EIIIA · Campus de Vegazana",
@@ -156,7 +157,7 @@
     "venue": "EIIIA",
     "attribution": "© OpenStreetMap contributors",
     "heading": "¿Qué ye Hack<span0>LE</span0>?",
-    "description": "HackLE ye un hackathon de códigu abiertu organizáu por dous estudiantes. Fai equipu con xente de distintas disciplinas ou trai’l tou equipu. Xuntos escoyeréis un retu y convertiréis la vuesa idea nun prototipu.",
+    "description": "HackLE ye un hackathon de códigu abiertu que se celebra na Escuela d’Inxeniería Industrial, Informática y Aeroespacial de la Universidá de Llión. Fai equipu con xente de distintas disciplinas ou trai’l tou equipu. Xuntos escoyeréis un retu y convertiréis la vuesa idea nun prototipu.",
     "beginners": "¿Ye’l tou primer hackathon? Los mentores ayudaránvos a dar los primeros pasos, probar ideas y preparar la demo del vuesu proyectu.",
     "participate": "Participa <span0>↘</span0>",
     "manifesto": "Lleer el manifiestu <span0>→</span0>",
@@ -239,7 +240,7 @@
     "team": "¿Puedo inscribime ensin equipu?",
     "teamAnswer": "Sí. Al entamu del eventu habrá tiempu pa conocer a outras personas participantes y formar equipos equilibraos.",
     "date": "¿Cuándo y ónde se fai?",
-    "dateAnswer": "La próxima edición será en 2027 na EIIIA, nel Campus de Vegazana de Llión. Anunciaremos la fecha cuando tea confirmada.",
+    "dateAnswer": "La próxima edición ta prevista p’abril o mayu de 2027 na EIIIA, nel Campus de Vegazana de Llión. Anunciaremos la fecha cuando tea confirmada.",
     "place": "¿La preinscripción asegúrame una plaza?",
     "placeAnswer": "Non. La preinscripción ayúdanos a conocer l’interés, pero la plaza solo quedará confirmada cuando recibas la confirmación de la organización. Espublizaremos los detalles del procesu cola convocatoria.",
     "selection": "Si hai más solicitudes que plazas, ¿cómu s’escoyerán las personas participantes?",
@@ -256,12 +257,9 @@
   },
   "hero": {
     "location": "Llión · España",
-    "edition": "1ª edición · 2027",
+    "edition": "1.ª edición · Abril - Mayu 2027",
     "wordmark": "Hack<span0>LE</span0>",
-    "accessibleSlogan": "Ideas en marcha. Construyi, deprende, innova.",
-    "description": "El hackathon de Llión. Xuntamos talentu, tecnoloxía, innovación y empresas.",
     "cathedralAlt": "Fachada de la Catedral de Llión col sou rosetón",
-    "slogan": "Ideas <br0></br0> en marcha",
     "logoAlt": "Logotipu de HackLE, un rosetón de vidriera de colores",
     "botinesAlt": "Casa Botines de Gaudí en Llión",
     "mountainsAlt": "Montañas de la provincia de Llión",
@@ -283,11 +281,15 @@
     "heading": "Cinco pasos, de la idea a la demo.",
     "intro": "Un formatu pensáu pa que cualquiera pueda participar, deprender y llevar daqué feitu."
   },
+  "notFound": {
+    "heading": "Páxina nun atopada",
+    "description": "La dirección pudo cambiar. Vuelve al entamu pa siguir esplorando HackLE."
+  },
   "infoPage": {
     "navigation": "Navegación de HackLE",
     "home": "HackLE, dir al entamu",
     "wordmark": "Hack<span0>LE</span0>",
-    "back": "<span0>← </span0>Volver a la web"
+    "back": "Volver al entamu"
   },
   "nav": {
     "hackathon": "Hackathon",
@@ -296,6 +298,7 @@
     "programme": "Programa",
     "sponsors": "Patrocinadores",
     "faq": "Entrugas",
+    "contact": "Contactu",
     "why": "Por qué HackLE",
     "meetingPoint": "Puntu d’alcuentru",
     "future": "Más allá d’un día",
@@ -309,7 +312,10 @@
     "openMenu": "Abrir menú"
   },
   "nextEdition": {
-    "date": "Fecha",
+    "price": "Preciu",
+    "free": "De baldre",
+    "date": "Fecha estimada",
+    "dateRange": "Abril - Mayu 2027",
     "venue": "Sede",
     "campus": "EIIIA · Campus de Vegazana",
     "places": "Plazas",
@@ -340,9 +346,8 @@
     "team": "Ver l’equipu organizador de HackLE"
   },
   "program": {
-    "heading": "El programa ta en preparación.",
-    "intro": "Compartiremos el formatu, los horarios y las actividaes cuando tean definíos.",
-    "soon": "Aína"
+    "heading": "Programa",
+    "intro": "Tamos preparando l’axenda de HackLE. Equí atoparás los horarios y las actividaes cuando tean confirmaos."
   },
   "sponsors": {
     "heading": "Construyamos Llión xuntos.",
@@ -358,50 +363,55 @@
     "select": "Llingua"
   },
   "registration": {
+    "free": "Participar en HackLE ye de baldre.",
     "heading": "¿Cómo quies participar?",
     "participant": "Hacker",
     "project": "Forma equipu y crea un proyectu pa resolver ún de los retos.",
-    "volunteer": "Voluntariáu",
-    "help": "Ayuda a recibir a los equipos y a organizar las actividaes.",
+    "volunteer": "Voluntariu",
+    "help": "Ayuda a preparar HackLE y a coordinar las actividaes durante l’eventu.",
+    "mentor": "Mentor",
+    "guide": "Comparte la tua experiencia y ayuda a los equipos a desenvolver los sous proyectos.",
     "soon": "Inscripciones aína",
+    "announcement": "Anunciaremos la apertura de las inscripciones na nuesa web y en LinkedIn.",
+    "followLinkedIn": "Siguir a HackLE en LinkedIn",
     "close": "Zarrar"
   },
   "metadata": {
     "inscripciones": {
-      "title": "Inscripciones | HackLE",
-      "description": "¿Cómo quies participar? Hacker · Voluntariáu. Inscripciones aína."
+      "title": "Inscripciones pa HackLE 2027 | HackLE",
+      "description": "Descubre cómo participar de baldre en HackLE 2027 como hacker, voluntariu o mentor. Anunciaremos la apertura na web y en LinkedIn."
     },
     "home": {
-      "title": "HackLE — Ideas en marcha · Hackathon y comunidá tecnolóxica de Llión",
-      "description": "HackLE ye’l hackathon y la comunidá tecnolóxica de Llión, España. Xuntamos talentu, tecnoloxía, innovación y empresas."
+      "title": "HackLE 2027 | Hackathon León",
+      "description": "Hackathon de baldre y de códigu abiertu na Universidá de Llión. La primera edición ta prevista p’abril o mayu de 2027. Conoz los retos y cómo participar."
     },
     "aviso-legal": {
       "title": "Avisu llegal | HackLE",
-      "description": "Información sobro la xestión, l’agospiamientu y l’usu de la web de HackLE."
+      "description": "Conoz quién lleva la web de HackLE y consulta las condiciones d’usu y la licencia de los sous conteníos."
     },
     "condiciones-de-uso": {
       "title": "Condiciones d’usu | HackLE",
-      "description": "Cómo usar la web de HackLE, consultar las convocatorias y reutilizar los sous conteníos."
+      "description": "Consulta las normas d’usu de la web de HackLE, cómo s’aplican los requisitos pa participar y cómo reutilizar los sous conteníos."
     },
     "informacion-sobre-cookies": {
       "title": "Información sobro cookies | HackLE",
-      "description": "Cómo funciona la web ensin cookies y qué pasa al visitar los sitios enllazaos."
+      "description": "Conoz cómo funciona la web de HackLE ensin cookies, cómo guarda l’idioma y qué pasa al abrir enllaces esternos."
     },
     "manifiesto": {
-      "title": "Manifiestu | HackLE",
-      "description": "Los principios que guían cómo collaboramos y creamos en HackLE."
+      "title": "Manifiestu de HackLE | Hackathon en Llión",
+      "description": "Descubre cómo nació HackLE na Universidá de Llión y por qué queremos xuntar a estudiantes y profesionales pa resolver retos n’equipu."
     },
     "marca": {
-      "title": "Marca | HackLE",
-      "description": "Descarga’l logotipu de HackLE y consulta los colores y las tipografías de la web."
+      "title": "Guía de marca y logotipos | HackLE",
+      "description": "Descarga los logotipos de HackLE en SVG y PNG. Consulta la paleta de colores, las tipografías y las pautas d’usu de la marca."
     },
     "patrocinio": {
-      "title": "Patrociniu | HackLE",
-      "description": "Participa na primera edición de HackLE en Llión. Consulta las opciones de patrociniu y fala col equipu."
+      "title": "Patrocina HackLE 2027 | Hackathon en Llión",
+      "description": "Descubre cómo patrocinar HackLE 2027 en Llión con retos, mentoría o recursos. Descarga’l dossier de patrociniu y fala col equipu."
     },
     "politica-de-privacidad": {
       "title": "Política de privacidá | HackLE",
-      "description": "Qué datos usamos al visitar la web, cómo atendemos las consultas y cómo exercer los tous dreitos."
+      "description": "Conoz qué datos usa HackLE al atender consultas, cuánto tiempu los conserva y cómo exercer los tous dreitos."
     }
   }
 }

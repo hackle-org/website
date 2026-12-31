@@ -1,11 +1,22 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { Check, Mail } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
-export function CopyEmailButton({ email }: { email: string }) {
+export function CopyEmailButton({ email, label, accent = 'lima' }: { email: string; label?: string; accent?: 'lima' | 'cian' }) {
   const t = useTranslations('copyEmailButton')
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const timer = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  function showResult(result: 'copied' | 'failed') {
+    window.clearTimeout(timer.current)
+    setStatus(result)
+    timer.current = window.setTimeout(() => setStatus('idle'), result === 'copied' ? 1800 : 2200)
+  }
 
   async function copyEmail() {
     try {
@@ -24,33 +35,50 @@ export function CopyEmailButton({ email }: { email: string }) {
         if (!copied) throw new Error('Clipboard copy failed')
       }
 
-      setStatus('copied')
-      window.setTimeout(() => setStatus('idle'), 1800)
+      showResult('copied')
     } catch {
-      setStatus('failed')
-      window.setTimeout(() => setStatus('idle'), 2200)
+      showResult('failed')
     }
   }
 
+  if (label) {
+    const StatusIcon = status === 'copied' ? Check : Mail
+    return (
+      <button
+        type="button"
+        onClick={copyEmail}
+        className={`flex min-h-16 w-full max-w-[21rem] cursor-pointer items-center justify-between gap-2 rounded-full border-2 px-5 py-3 text-left font-display text-sm font-extrabold transition-colors focus-visible:outline-amarillo ${accent === 'cian' ? 'border-cian text-cian hover:bg-cian/10' : 'border-lima text-lima hover:bg-lima/10'}`}
+      >
+        <span aria-live="polite" className="[overflow-wrap:anywhere]">
+          {status === 'idle' ? label : t(status)}
+        </span>
+        <StatusIcon aria-hidden className="size-6 shrink-0" />
+      </button>
+    )
+  }
+
   return (
-    <button
-      type="button"
-      onClick={copyEmail}
-      aria-label={status === 'copied' ? t('copied') : status === 'failed' ? t('failed') : t('copy')}
-      title={status === 'copied' ? t('copied') : status === 'failed' ? t('failed') : t('copy')}
-      className="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-luz/70 transition-colors hover:bg-luz/10 hover:text-amarillo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarillo"
-    >
-      {status === 'copied' ? (
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m5 12 4 4L19 6" />
-        </svg>
-      ) : (
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="8" y="8" width="13" height="13" rx="2" />
-          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
-        </svg>
+    <>
+      <button
+        type="button"
+        onClick={copyEmail}
+        title={t('copy')}
+        className="cursor-pointer break-all text-left underline underline-offset-4 hover:text-amarillo focus-visible:outline-amarillo"
+      >
+        {email}
+        <span className="sr-only">{t('copy')}</span>
+      </button>
+      <span role="status" className="sr-only">{status === 'idle' ? '' : t(status)}</span>
+      {status !== 'idle' && createPortal(
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none fixed bottom-6 left-1/2 z-[70] flex w-max max-w-[90vw] -translate-x-1/2 items-center gap-2 rounded-full px-5 py-3 font-display text-sm font-bold text-noche shadow-lg motion-safe:animate-in motion-safe:fade-in ${status === 'copied' ? 'bg-lima' : 'bg-amarillo'}`}
+        >
+          {status === 'copied' && <Check className="size-4" />}
+          {t(status)}
+        </div>,
+        document.body,
       )}
-      <span className="sr-only" aria-live="polite">{status === 'copied' ? t('confirmation') : status === 'failed' ? t('failed') : ''}</span>
-    </button>
+    </>
   )
 }

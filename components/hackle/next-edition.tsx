@@ -9,9 +9,10 @@ import { Reveal } from './reveal'
 export function NextEdition() {
   const t = useTranslations('nextEdition')
   const DETAILS = [
-    { label: t('date'), value: '2027' },
+    { label: t('date'), value: t('dateRange') },
     { label: t('venue'), value: t('campus') },
     { label: t('places'), value: t('pending') },
+    { label: t('price'), value: <span className="text-lima">{t('free')}</span> },
     { label: t('registration'), value: t('soon') },
   ]
   return (

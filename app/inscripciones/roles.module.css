@@ -1,0 +1,89 @@
+.glass {
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--noche));
+  background:
+    linear-gradient(147deg, transparent 26%, var(--noche) 26.4% 27%, transparent 27.4%),
+    linear-gradient(32deg, transparent 72%, var(--noche) 72.4% 73%, transparent 73.4%),
+    linear-gradient(113deg, transparent 72%, var(--noche) 72.4% 73%, color-mix(in srgb, var(--accent) 18%, transparent) 73.4%),
+    radial-gradient(ellipse at 50% 65%, color-mix(in srgb, var(--accent) 21%, var(--noche)), var(--noche));
+}
+
+.card {
+  --accent: var(--cian);
+  transition: border-color 220ms, transform 260ms ease-out;
+}
+
+.card[id='volunteer'] {
+  --accent: var(--lima);
+}
+
+.card[id='mentor'] {
+  --accent: var(--amarillo);
+}
+
+.card:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+}
+
+.arrow {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .roles h1,
+  .card {
+    animation: enter 500ms cubic-bezier(.2, .75, .25, 1) backwards;
+  }
+
+  .card {
+    animation-delay: 90ms;
+  }
+
+  .card + .card {
+    animation-delay: 180ms;
+  }
+
+  .card:nth-child(3) {
+    animation-delay: 270ms;
+  }
+
+  .arrow {
+    transition: color 220ms, transform 260ms ease-out;
+  }
+
+  .card:is(:hover, :focus-visible) {
+    transform: translateY(-5px);
+  }
+
+  .card:is(:hover, :focus-visible) .arrow {
+    transform: translate(5px, -5px);
+  }
+
+  .card:is(:hover, :focus-visible) .glass svg {
+    animation: tilt 520ms ease-out;
+  }
+
+  .card[id='volunteer']:is(:hover, :focus-visible) .glass svg {
+    animation: pulse 620ms ease-in-out;
+    transform-origin: center bottom;
+  }
+
+  .card:active {
+    transform: scale(.99);
+    transition-duration: 90ms;
+  }
+}
+
+@keyframes enter {
+  from { opacity: 0; translate: 0 18px; }
+}
+
+@keyframes tilt {
+  35% { transform: rotate(-14deg) scale(1.12); }
+  70% { transform: rotate(5deg); }
+}
+
+@keyframes pulse {
+  25%, 65% { transform: scale(1.14); }
+  45% { transform: scale(.98); }
+}

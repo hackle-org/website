@@ -115,10 +115,11 @@
     "resources": "Contribute resources",
     "resourcesDescription": "You can lend equipment, provide software licences or contribute financially towards food, drinks or other hackathon expenses.",
     "resourcesRequirements": "Equipment or licences you can provide, how much you’d like to contribute or which costs you’d like to cover.",
-    "contact": "Message us on LinkedIn",
+    "contact": "Copy {email}",
     "heading": "Support talent in León<span0>.</span0>",
     "intro": "At the first HackLE, students and professionals will build prototypes at the School of Engineering in León. Your company can propose a challenge and reward the winning team.",
-    "download": "Download sponsorship pack (PDF)",
+    "download": "Download full sponsorship pack",
+    "dossierDetails": "PDF in Spanish · 3 pages",
     "pending": "Sponsorship pack · Coming soon",
     "venueAlt": "León School of Engineering illustrated in stained glass",
     "campus": "EIIIA · Vegazana Campus",
@@ -156,7 +157,7 @@
     "venue": "EIIIA",
     "attribution": "© OpenStreetMap contributors",
     "heading": "What is Hack<span0>LE</span0>?",
-    "description": "HackLE is an open-source hackathon organised by two students. Join people from different fields or bring your own team. Together you’ll choose a challenge and turn your idea into a prototype.",
+    "description": "HackLE is an open-source hackathon held at the University of León’s School of Industrial, Computer and Aerospace Engineering. Join people from different fields or bring your own team. Together you’ll choose a challenge and turn your idea into a prototype.",
     "beginners": "Your first hackathon? Mentors will help you get started, test ideas and prepare your project demo.",
     "participate": "Join in <span0>↘</span0>",
     "manifesto": "Read the manifesto <span0>→</span0>",
@@ -239,7 +240,7 @@
     "team": "Can I sign up without a team?",
     "teamAnswer": "Yes. There will be time at the start to meet other participants and form balanced teams.",
     "date": "When and where will it take place?",
-    "dateAnswer": "The next edition will take place in 2027 at EIIIA on the Vegazana Campus in León. We’ll announce the date once it’s confirmed.",
+    "dateAnswer": "We plan to hold HackLE in April or May 2027 at EIIIA on the Vegazana Campus in León. We’ll announce the exact date once it’s confirmed.",
     "place": "Does pre-registration guarantee a place?",
     "placeAnswer": "No. Pre-registration helps us gauge interest. Your place is only confirmed when the organisers notify you. We’ll publish the process with the call for entries.",
     "selection": "How will participants be selected if applications exceed capacity?",
@@ -256,12 +257,9 @@
   },
   "hero": {
     "location": "León · Spain",
-    "edition": "First edition · 2027",
+    "edition": "First edition · April - May 2027",
     "wordmark": "Hack<span0>LE</span0>",
-    "accessibleSlogan": "Ideas in motion. Build, Learn, Innovate.",
-    "description": "León’s hackathon. Connecting talent, technology, innovation and business.",
     "cathedralAlt": "Façade of León Cathedral with its rose window",
-    "slogan": "Ideas <br0></br0> in motion",
     "logoAlt": "HackLE logo, a colourful stained-glass rose window",
     "botinesAlt": "Gaudí’s Casa Botines in León",
     "mountainsAlt": "Mountains of the province of León",
@@ -283,11 +281,15 @@
     "heading": "Five steps from idea to demo.",
     "intro": "A format designed so everyone can take part, learn and leave with something they’ve built."
   },
+  "notFound": {
+    "heading": "Page not found",
+    "description": "The address may have changed. Head back to the homepage to keep exploring HackLE."
+  },
   "infoPage": {
     "navigation": "HackLE navigation",
     "home": "HackLE, back to top",
     "wordmark": "Hack<span0>LE</span0>",
-    "back": "<span0>← </span0>Back to site"
+    "back": "Back to home"
   },
   "nav": {
     "hackathon": "Hackathon",
@@ -296,6 +298,7 @@
     "programme": "Programme",
     "sponsors": "Sponsors",
     "faq": "FAQ",
+    "contact": "Contact",
     "why": "Why HackLE",
     "meetingPoint": "Meeting point",
     "future": "Beyond one day",
@@ -309,7 +312,10 @@
     "openMenu": "Open menu"
   },
   "nextEdition": {
-    "date": "Date",
+    "price": "Price",
+    "free": "Free",
+    "date": "Estimated date",
+    "dateRange": "April - May 2027",
     "venue": "Venue",
     "campus": "EIIIA · Vegazana Campus",
     "places": "Places",
@@ -340,9 +346,8 @@
     "team": "View the HackLE organising team"
   },
   "program": {
-    "heading": "We’re working on the programme.",
-    "intro": "We’ll share the format, schedule and activities once they’re finalised.",
-    "soon": "Coming soon"
+    "heading": "Programme",
+    "intro": "We’re planning HackLE’s programme. You’ll find the schedule and activities here once they’re confirmed."
   },
   "sponsors": {
     "heading": "Let’s build León together.",
@@ -358,50 +363,55 @@
     "select": "Language"
   },
   "registration": {
+    "free": "Taking part in HackLE is completely free.",
     "heading": "How would you like to take part?",
     "participant": "Hacker",
     "project": "Join a team and build a project to tackle one of the challenges.",
     "volunteer": "Volunteer",
-    "help": "Help welcome teams and organise activities.",
+    "help": "Help set up HackLE and coordinate activities during the event.",
+    "mentor": "Mentor",
+    "guide": "Share your experience and guide teams as they build their projects.",
     "soon": "Registration coming soon",
+    "announcement": "We’ll announce when registration opens on our website and on LinkedIn.",
+    "followLinkedIn": "Follow HackLE on LinkedIn",
     "close": "Close"
   },
   "metadata": {
     "inscripciones": {
-      "title": "Registration | HackLE",
-      "description": "How would you like to take part? Hacker · Volunteer. Registration coming soon."
+      "title": "Register for HackLE 2027 | HackLE",
+      "description": "Find out how to take part in HackLE 2027 for free as a hacker, volunteer or mentor. We’ll announce when registration opens on our website and LinkedIn."
     },
     "home": {
-      "title": "HackLE — Ideas in motion · Hackathon and tech community in León",
-      "description": "HackLE is a hackathon and tech community in León, Spain. We connect talent, technology, innovation and business."
+      "title": "HackLE 2027 | Hackathon León",
+      "description": "A free, open-source hackathon at the University of León, Spain. The first edition is planned for April or May 2027. Explore the challenges and how to join."
     },
     "aviso-legal": {
       "title": "Legal notice | HackLE",
-      "description": "Who runs the HackLE website, where it is hosted and how to use it."
+      "description": "Find out who runs the HackLE website and read the terms of use and licensing information for its content."
     },
     "condiciones-de-uso": {
       "title": "Terms of use | HackLE",
-      "description": "Using the HackLE site, checking calls for entries and reusing content."
+      "description": "Read the rules for using the HackLE website, how participation requirements apply and how you can reuse its content."
     },
     "informacion-sobre-cookies": {
       "title": "Cookie information | HackLE",
-      "description": "How HackLE works without cookies and what happens on linked sites."
+      "description": "Learn how the HackLE website works without cookies, how it saves your language preference and what happens when you follow external links."
     },
     "manifiesto": {
-      "title": "Manifesto | HackLE",
-      "description": "The principles that guide how we work and create together at HackLE."
+      "title": "HackLE Manifesto | Hackathon in León",
+      "description": "Learn how HackLE began at the University of León and why we bring students and professionals together to solve challenges as a team."
     },
     "marca": {
-      "title": "Brand | HackLE",
-      "description": "Download the HackLE logo and explore our colours and typefaces."
+      "title": "Brand Guidelines and Logos | HackLE",
+      "description": "Download HackLE logos in SVG and PNG. Explore the colour palette, typefaces and guidelines for using the HackLE brand."
     },
     "patrocinio": {
-      "title": "Sponsorship | HackLE",
-      "description": "Support the first HackLE in León. Explore sponsorship options and contact the team."
+      "title": "Sponsor HackLE 2027 | Hackathon in León",
+      "description": "Support HackLE 2027 in León by proposing a challenge, offering mentoring or providing resources. Download the sponsorship pack and contact the team."
     },
     "politica-de-privacidad": {
       "title": "Privacy policy | HackLE",
-      "description": "How HackLE handles visitor data and enquiries, and how to exercise your rights."
+      "description": "Find out what data HackLE processes when handling enquiries, how long it keeps the data and how you can exercise your rights."
     }
   }
 }

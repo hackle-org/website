@@ -3,14 +3,13 @@
 import { useTranslations } from 'next-intl'
 import { Artwork } from './artwork'
 import styles from './page.module.css'
-import { Nav } from '@/components/hackle/nav'
 import { InfoPage } from '@/components/hackle/info-page'
 import { Reveal } from '@/components/hackle/reveal'
 
 export default function ManifestoPage() {
   const t = useTranslations('manifiesto')
   return (
-    <InfoPage header={<Nav manifesto overlayClassName={styles.overlay} />}>
+    <InfoPage>
       <Artwork>
         <section aria-labelledby="page-title" className={styles.cover}>
           <div className={styles.masthead}>
